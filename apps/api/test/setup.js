@@ -26,6 +26,13 @@ process.env.EMAIL_API_KEY = 'blocked-by-test-setup';
 process.env.EMAIL_FROM = 'Tests <tests@example.invalid>';
 process.env.WEB_ORIGIN = 'https://web.example.invalid';
 
+// Prisma's interactive transaction ceiling, raised from its 5000 ms default for
+// the same reason the rate limits are raised: the suite runs against the remote
+// database over a public TCP proxy, where one round trip can take seconds and a
+// multi-write transaction legitimately outlasts a ceiling meant to catch a
+// stall. Production sets nothing and keeps the default — see `src/db/client.js`.
+process.env.PRISMA_TRANSACTION_TIMEOUT_MS = '20000';
+
 // Rate limits, raised out of the way. Suites register, log in and request
 // resets dozens of times from one address, which is exactly the shape the
 // limiter exists to refuse. The limiter's own suite lowers these deliberately

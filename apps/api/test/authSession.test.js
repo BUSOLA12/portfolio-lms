@@ -175,7 +175,14 @@ describe('authSessionService', () => {
 
   it('refuses an expired auth session', async () => {
     const user = await makeUser();
-    const token = 'expired-token-under-test';
+
+    // Suffixed per run, like the addresses makeUser invents. A fixed token here
+    // met the unique constraint on token_hash, so an interrupted run left a row
+    // that failed the *next* run with a unique-constraint violation naming
+    // neither this test nor the real cause. The row goes on cascade with its
+    // user in `after`, and a run that dies before that now collides with
+    // nothing.
+    const token = `expired-token-under-test-${randomUUID()}`;
 
     await createAuthSession({
       userId: user.id,
