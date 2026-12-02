@@ -1,0 +1,73 @@
+# Nightly database backup, stored outside the hosting provider.
+#
+# Dumps the production database, encrypts the dump, and keeps it as a workflow
+# artifact for 90 days. Living on GitHub rather than on Railway is the point:
+# an outage, a lost volume or a closed hosting account cannot take the backups
+# with it.
+#
+# The repository is public, so every dump is encrypted (AES-256, symmetric)
+# before upload. Without BACKUP_PASSPHRASE a downloaded artifact is unreadable;
+# with it lost, so are the backups. Keep a copy in a password manager.
+#
+# Secrets (Settings -> Secrets and variables -> Actions):
+#   BACKUP_DATABASE_URL  public Postgres URL, ending ?sslmode=require
+#   BACKUP_PASSPHRASE    the encryption passphrase
+#
+# Restore: see "Database backups" in README.md.
+
+name: Database backup
+
+on:
+  schedule:
+    # 02:30 UTC, 03:30 in Lagos. GitHub may start scheduled runs late under
+    # load; a backup an hour late is still a backup.
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Dump, then encrypt
+        env:
+          DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+          PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          [ -n "${DATABASE_URL}" ] || { echo "::error::BACKUP_DATABASE_URL is not set"; exit 1; }
+          [ -n "${PASSPHRASE}" ] || { echo "::error::BACKUP_PASSPHRASE is not set"; exit 1; }
+
+          stamp="$(date -u +%Y%m%dT%H%MZ)"
+          file="portfolio-lms-${stamp}.dump.gpg"
+
+          # pg_dump from the official image, matched to the server's major
+          # version (Railway's Postgres 18). A client older than the server
+          # refuses to dump it.
+          docker run --rm -e DATABASE_URL postgres:18 \
+            sh -c 'pg_dump --format=custom --no-owner --no-privileges "$DATABASE_URL"' > db.dump
+          [ -s db.dump ] || { echo "::error::pg_dump produced an empty file"; exit 1; }
+
+          # Passphrase on a file descriptor, never on the command line.
+          printf '%s' "${PASSPHRASE}" |
+            gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 \
+              --symmetric --cipher-algo AES256 --output "${file}" db.dump
+          rm -f db.dump
+
+          echo "BACKUP_FILE=${file}" >> "${GITHUB_ENV}"
+          echo "Backup: ${file} ($(du -h "${file}" | cut -f1))"
+
+      - name: Keep for 90 days
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.BACKUP_FILE }}
+          path: ${{ env.BACKUP_FILE }}
+          retention-days: 90
+          if-no-files-found: error

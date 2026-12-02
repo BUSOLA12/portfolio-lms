@@ -258,3 +258,38 @@ it blocks step 1.8.
 `NEXT_PUBLIC_SITE_URL` resolve only once a domain exists for that service.
 Generate one per service after the first apply, or add `domains` to the file when
 the real hostnames are decided.
+
+### Database backups
+
+`.github/workflows/db-backup.yml` dumps the database every night at 02:30 UTC,
+encrypts the dump, and keeps it as a GitHub Actions artifact for 90 days. The
+backups live on GitHub, not on Railway, so losing the Railway project, its
+volume, or the account does not lose them.
+
+The repository is public and so are its artifacts to any signed-in GitHub
+user, which is why every dump is encrypted before upload.
+
+It needs two repository secrets (Settings → Secrets and variables → Actions):
+
+| Secret                | Value                                                                                        |
+| --------------------- | -------------------------------------------------------------------------------------------- |
+| `BACKUP_DATABASE_URL` | The Postgres **public** URL (Railway → Postgres → Connect → Public), plus `?sslmode=require` |
+| `BACKUP_PASSPHRASE`   | A long random passphrase. Keep a copy in a password manager.                                 |
+
+**Losing the passphrase loses every backup.** GitHub never shows a secret again,
+so the password manager copy is the only one.
+
+Run one by hand from the Actions tab (**Database backup → Run workflow**), or
+`gh workflow run db-backup.yml`. GitHub pauses scheduled workflows in a public
+repository after 60 days without a commit; re-enable it from the Actions tab if
+that happens.
+
+To restore:
+
+```
+gh run download <run-id> --repo BUSOLA12/portfolio-lms
+gpg --decrypt portfolio-lms-<stamp>.dump.gpg > db.dump
+pg_restore --clean --if-exists --no-owner -d "<target database url>" db.dump
+```
+
+`pg_restore` must be the same major version as the dump (Postgres 18) or newer.
