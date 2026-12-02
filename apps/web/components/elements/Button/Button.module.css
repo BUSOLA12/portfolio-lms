@@ -83,6 +83,27 @@
   width: 100%;
 }
 
+/* Rendered as a link, the box must not pick up link styling. */
+a.button {
+  text-decoration: none;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border: 2px solid currentcolor;
+  border-top-color: transparent;
+  border-radius: var(--pill-radius);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .button {
     transition: none;

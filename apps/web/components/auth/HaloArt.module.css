@@ -1,0 +1,162 @@
+/* HaloArt. Pixel positions are coordinates on the 240-unit stage, not layout
+   spacing, so they are literal rather than --space-* steps. One ochre chip per
+   illustration — the region's one ochre element. */
+
+.art {
+  position: relative;
+  flex: none;
+  width: var(--art-size);
+  height: var(--art-size);
+  margin-inline: auto;
+}
+
+.stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 240px;
+  transform: scale(var(--art-scale));
+  transform-origin: 0 0;
+}
+
+.stage > * {
+  position: absolute;
+}
+
+.halo {
+  inset: -20px;
+  border-radius: 50%;
+  background: var(--halo-bg);
+}
+
+.layer-back,
+.layer-mid {
+  top: 62px;
+  left: 46px;
+  width: 104px;
+  height: 128px;
+  border-radius: var(--surface-radius);
+  background: var(--illo-layer-back);
+  transform: rotate(-11deg);
+}
+
+.layer-mid {
+  top: 60px;
+  left: 92px;
+  background: var(--illo-layer-mid);
+  transform: rotate(10deg);
+}
+
+.card {
+  top: 44px;
+  left: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  width: 112px;
+  height: 148px;
+  padding: 20px 16px 0;
+  border-radius: var(--surface-radius);
+  background: var(--bg-surface);
+  box-shadow: var(--elevation-floating);
+}
+
+.well {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--pill-radius);
+  background: var(--bg-brand-soft);
+  color: var(--text-link);
+}
+
+.solid {
+  background: var(--action-primary-bg);
+  color: var(--action-primary-text);
+}
+
+.bar {
+  width: 64px;
+  height: 8px;
+  border-radius: var(--pill-radius);
+  background: var(--bg-sunken);
+}
+
+.bar-short {
+  width: 40px;
+}
+
+.people {
+  display: flex;
+}
+
+.person {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--pill-radius);
+  background: var(--illo-speck);
+  box-shadow: 0 0 0 2px var(--bg-surface);
+}
+
+.person + .person {
+  margin-left: -6px;
+  background: var(--illo-layer-back);
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--pill-radius);
+  box-shadow: var(--elevation-floating);
+}
+
+.chip-top {
+  top: 34px;
+  left: 174px;
+  width: 36px;
+  height: 36px;
+  background: var(--bg-surface);
+  color: var(--text-link);
+}
+
+.chip-left {
+  top: 124px;
+  left: 22px;
+  width: 34px;
+  height: 34px;
+  background: var(--action-primary-bg);
+  color: var(--action-primary-text);
+}
+
+.chip-bottom {
+  top: 178px;
+  left: 170px;
+  width: 30px;
+  height: 30px;
+  background: var(--bg-accent);
+  color: var(--text-on-accent);
+}
+
+.speck {
+  border-radius: var(--pill-radius);
+  background: var(--illo-speck);
+}
+
+.speck-a {
+  top: 56px;
+  left: 44px;
+  width: 8px;
+  height: 8px;
+}
+
+.speck-b {
+  top: 200px;
+  left: 58px;
+  width: 6px;
+  height: 6px;
+}

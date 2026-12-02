@@ -18,24 +18,40 @@ const VARIANTS = {
   quiet: styles.quiet,
 };
 
+// `as` renders the same box as something else — a link that should look like
+// the action it leads to, such as "Log in" on a confirmation screen. `loading`
+// disables the button and announces it as busy, so a slow request on mobile
+// data cannot be submitted twice.
 export function Button({
+  as: Element = 'button',
   variant = 'primary',
   block = false,
+  loading = false,
+  disabled,
   type = 'button',
   className,
   children,
   ...props
 }) {
-  // Explicit, because a bare <button> inside a form defaults to submit and
-  // silently posts it — a footgun worth closing once here rather than at every
-  // call site.
   const classes = [styles.button, VARIANTS[variant] ?? VARIANTS.primary];
   if (block) classes.push(styles.block);
   if (className) classes.push(className);
 
+  // Explicit `type`, because a bare <button> inside a form defaults to submit
+  // and silently posts it — a footgun worth closing once here rather than at
+  // every call site. Only a real button takes one.
+  const buttonProps =
+    Element === 'button' ? { type, disabled: disabled || loading } : undefined;
+
   return (
-    <button type={type} className={classes.join(' ')} {...props}>
+    <Element
+      className={classes.join(' ')}
+      aria-busy={loading || undefined}
+      {...buttonProps}
+      {...props}
+    >
+      {loading ? <span className={styles.spinner} aria-hidden="true" /> : null}
       {children}
-    </button>
+    </Element>
   );
 }

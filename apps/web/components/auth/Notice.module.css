@@ -1,0 +1,84 @@
+.notice {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  width: 100%;
+  padding: var(--space-4);
+  border-radius: var(--surface-radius);
+  color: var(--text-primary);
+  text-align: left;
+}
+
+.glyph {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--pill-radius);
+  font-size: var(--size-xs);
+  font-weight: var(--weight-bold);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.title,
+.body {
+  margin: 0;
+  font-size: var(--size-sm);
+  line-height: var(--leading-normal);
+}
+
+.title {
+  font-weight: var(--weight-semi);
+}
+
+.body {
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+/* Mono is for numbers — CLAUDE.md. */
+.number {
+  font-family: var(--font-mono);
+  font-weight: var(--weight-semi);
+}
+
+.error {
+  background: var(--state-overdue-bg);
+}
+
+.error .glyph {
+  background: var(--state-overdue-rail);
+  color: var(--bg-surface);
+}
+
+.error .title,
+.error .body {
+  color: var(--state-overdue-text);
+}
+
+.warning {
+  background: var(--state-active-bg);
+}
+
+.warning .glyph {
+  background: var(--state-active-rail);
+  color: var(--text-on-accent);
+}
+
+.success {
+  background: var(--state-done-bg);
+}
+
+.success .glyph {
+  background: var(--state-done-rail);
+  color: var(--bg-surface);
+}

@@ -1,0 +1,229 @@
+/* Auth shell. Mobile-first: one full-bleed column on a phone, a raised panel
+   from a tablet up. Semantic tokens only; shape per D22. */
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--bg-page);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  padding: var(--space-2) var(--space-3) 0;
+}
+
+.slot {
+  display: flex;
+  min-width: 44px;
+}
+
+.slot-end {
+  justify-content: flex-end;
+}
+
+.back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--pill-radius);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.back:hover {
+  background: var(--action-quiet-bg-hover);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: var(--size-lg);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-tight);
+  text-decoration: none;
+}
+
+/* The diamond is the rail's knot — the one motif, used here as the mark. */
+.mark {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: var(--action-primary-bg);
+  transform: rotate(45deg);
+}
+
+.header-link,
+.footer-link,
+.quiet-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-link);
+  font-weight: var(--weight-semi);
+  text-decoration: none;
+}
+
+.header-link {
+  padding-inline: var(--space-2);
+  font-size: var(--size-sm);
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  padding: var(--space-3) var(--space-5) var(--space-5);
+}
+
+.center .main {
+  align-items: center;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  align-items: center;
+  width: 100%;
+  max-width: 26rem;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: var(--space-1) var(--space-5) var(--space-5);
+  color: var(--text-muted);
+  font-size: var(--size-sm);
+}
+
+/* ---- hero ---- */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  align-items: center;
+  width: 100%;
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: center;
+  text-align: center;
+}
+
+.title {
+  max-width: 16ch;
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: var(--size-2xl);
+  font-weight: var(--weight-display);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: 32ch;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--size-md);
+  line-height: var(--leading-normal);
+  text-wrap: pretty;
+}
+
+/* ---- form ---- */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.pair {
+  display: grid;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.quiet-row,
+.quiet-row-end {
+  display: flex;
+  justify-content: center;
+}
+
+.quiet-row-end {
+  justify-content: flex-end;
+  margin-top: calc(var(--space-3) * -1);
+}
+
+.quiet-link {
+  padding-inline: var(--space-4);
+  border-radius: var(--action-radius);
+  font-size: var(--size-sm);
+}
+
+.quiet-link:hover {
+  background: var(--action-quiet-bg-hover);
+}
+
+/* ---- tablet and up ---- */
+
+@media (width >= 768px) {
+  .header {
+    padding: var(--space-4) var(--space-8) 0;
+  }
+
+  /* The back arrow is a phone idiom; on a larger screen the browser's own
+     back button is in reach. Its whole slot goes, so the wordmark sits at the
+     left edge rather than centred over an empty space. */
+  .header > .slot:first-child {
+    display: none;
+  }
+
+  .main {
+    align-items: flex-start;
+    padding: var(--space-5) var(--space-8) var(--space-8);
+  }
+
+  .center .main {
+    align-items: center;
+  }
+
+  .panel {
+    max-width: 30rem;
+    padding: var(--space-8) var(--space-7);
+    border-radius: var(--surface-radius-lg);
+    background: var(--bg-surface);
+    box-shadow: var(--elevation-floating);
+  }
+
+  .wide .panel {
+    max-width: 40rem;
+    padding-inline: var(--space-9);
+  }
+
+  .wide .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

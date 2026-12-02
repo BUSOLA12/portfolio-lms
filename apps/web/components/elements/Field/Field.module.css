@@ -23,6 +23,7 @@
    container. */
 .message {
   max-width: var(--measure);
+  margin: 0;
   font-size: var(--size-xs);
   line-height: var(--leading-normal);
 }
@@ -31,7 +32,33 @@
   color: var(--text-muted);
 }
 
+/* The mark carries the error to a reader who cannot tell the red from the
+   text around it; colour alone is not enough. */
 .error {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
   color: var(--state-overdue-text);
   font-weight: var(--weight-medium);
+}
+
+.error::before {
+  content: '!';
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  border-radius: var(--pill-radius);
+  background: var(--state-overdue-rail);
+  color: var(--bg-surface);
+  font-size: var(--size-2xs);
+  font-weight: var(--weight-bold);
+  line-height: 16px;
+  text-align: center;
+}
+
+.error a {
+  color: inherit;
+  font-weight: var(--weight-semi);
+  text-underline-offset: 2px;
 }

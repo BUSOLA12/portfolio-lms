@@ -1,0 +1,43 @@
+/* Small pieces the auth pages share that are not worth an element. */
+
+.progress {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--size-sm);
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--action-primary-bg);
+  border-radius: var(--pill-radius);
+  animation: spin 0.8s linear infinite;
+}
+
+/* A quiet action that changes the screen rather than navigating. */
+.quiet-button {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--action-radius);
+  background: transparent;
+  color: var(--text-link);
+  font-family: var(--font-body);
+  font-size: var(--size-sm);
+  font-weight: var(--weight-semi);
+  cursor: pointer;
+}
+
+.quiet-button:hover {
+  background: var(--action-quiet-bg-hover);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
