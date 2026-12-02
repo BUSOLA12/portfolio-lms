@@ -325,6 +325,43 @@ Recorded as a decision rather than fixed quietly because the gap is worth
 knowing about: a done-when can be honestly met and still leave a flow with no
 other end, when the step that would have closed it does not exist.
 
+**D22. The shape language is softer, rounder and more generous. No colour
+changed.** Taken before 1.11, when the first auth designs out of Claude Design
+read as dated: 6px corners, thin-bordered boxes, tight grey shadows. The
+reference direction is the current mobile idiom — pill buttons, large soft
+corners, wide faint shadows, filled fields, generous space. Because D14 put
+every shape decision behind a semantic token, this is a token change, not a
+component rewrite. tokens.css v1.5, tokens.json 1.5.0.
+
+- **Buttons are pills on their own token, `--action-radius`.** This amends
+  D14, which gave buttons, inputs and selects one `--control-radius`. A pill
+  input reads as a search bar, so the two now part: `--control-radius` serves
+  inputs and selects only, at 16px (`--radius-lg`).
+- **Surfaces round up.** `--surface-radius` 24px, `--surface-radius-sm` 16px,
+  `--surface-radius-lg` 32px, the last on a new primitive `--radius-2xl`.
+- **`--control-height` is 52px.** Buttons, inputs and selects stand at it. The
+  44px touch floor in CLAUDE.md is unchanged; the quiet button sits on it.
+- **Shadows are two layers** — a tight contact shadow and a wide faint ambient
+  one — and stay green-tinted. The elevation aliases still carry no dark
+  override, per D14; only the shadow primitives changed.
+- **Fields are filled**, `--input-bg`, with an `--input-border` on a new
+  primitive `--slate-450` (`#7F8983`; dark `#4F8064`). The previous edge,
+  `--line` on white, measured 1.29:1, below the 3:1 WCAG 1.4.11 asks of a
+  field's boundary — so this closes an existing accessibility gap rather than
+  only restyling. The new edge holds 3.14:1 on the fill and more on every
+  surface around it, in both themes. A focused field lifts to the surface
+  colour with an ochre edge.
+- **`--halo-bg` is the soft disc behind an illustration**, and it is a
+  backdrop, not a second motif: it carries no meaning and never repeats as a
+  pattern. CLAUDE.md's motif rule now says so, so the halo is not mistaken
+  for a breach of it, nor taken as licence for a second motif.
+- **Not adopted from the reference:** its pagination dots. A horizontal row of
+  progress pills is the stepper D1 retired, and the auth screens have no
+  carousel to page through.
+
+Applied to Button, Input and Select. Card and Toast changed with no edit, by
+reading the semantic tokens they already used — which is D14 paying out.
+
 ---
 
 ## Stage 0 — Foundation

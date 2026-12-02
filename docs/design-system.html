@@ -25,7 +25,7 @@ unicode-range:U+0000-00FF,U+2000-206F,U+20A6;}
 --ochre-700:#94631A;--ochre-600:#B87F24;--ochre-500:#E0A33E;--ochre-400:#EDBB68;
 --ochre-200:#F8DFB2;--ochre-100:#FCF1DC;
 --paper:#F8F9F6;--paper-alt:#EDF0EA;--line:#DFE4DC;--line-soft:#EBEFE7;
---slate-700:#414A44;--slate-500:#6A7570;--slate-400:#8E9791;--white:#fff;
+--slate-700:#414A44;--slate-500:#6A7570;--slate-450:#7F8983;--slate-400:#8E9791;--white:#fff;
 --success:var(--green-600);--success-soft:var(--green-100);--red-600:#B3402F;--red-100:#FBE4E0;
 
 --font-display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
@@ -39,9 +39,10 @@ unicode-range:U+0000-00FF,U+2000-206F,U+20A6;}
 --space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.5rem;
 --space-6:2rem;--space-7:2.5rem;--space-8:3rem;--space-9:4rem;--space-10:5rem;--space-11:7rem;
 
---radius-xs:3px;--radius-sm:6px;--radius-md:10px;--radius-lg:16px;--radius-xl:24px;--radius-full:999px;
---shadow-sm:0 1px 2px rgba(6,23,16,.06);--shadow-md:0 4px 12px rgba(6,23,16,.08);
---shadow-lg:0 14px 34px rgba(6,23,16,.12);
+--radius-xs:3px;--radius-sm:6px;--radius-md:10px;--radius-lg:16px;--radius-xl:24px;--radius-2xl:32px;--radius-full:999px;
+--shadow-sm:0 1px 2px rgba(6,23,16,.04),0 4px 14px rgba(6,23,16,.05);
+--shadow-md:0 2px 6px rgba(6,23,16,.04),0 12px 32px rgba(6,23,16,.08);
+--shadow-lg:0 4px 12px rgba(6,23,16,.05),0 28px 64px rgba(6,23,16,.14);
 --ease-out:cubic-bezier(.22,.61,.36,1);--dur-fast:140ms;--dur-base:240ms;
 --container:1180px;
 
@@ -52,6 +53,8 @@ unicode-range:U+0000-00FF,U+2000-206F,U+20A6;}
 --text-on-brand:var(--white);--text-on-accent:var(--green-950);--text-link:var(--green-600);
 --border-default:var(--line);--border-subtle:var(--line-soft);--border-strong:var(--green-200);
 --border-focus:var(--ochre-500);
+--input-bg:var(--paper-alt);--input-border:var(--slate-450);
+--halo-bg:radial-gradient(closest-side,var(--green-100) 0%,var(--green-050) 60%,transparent 100%);
 --action-primary-bg:var(--green-600);--action-primary-bg-hover:var(--green-700);
 --action-accent-bg:var(--ochre-500);--action-accent-bg-hover:var(--ochre-600);
 --action-quiet-text:var(--green-600);--action-quiet-bg-hover:var(--green-050);
@@ -75,8 +78,11 @@ unicode-range:U+0000-00FF,U+2000-206F,U+20A6;}
 --state-done-bg:#0F2D1E;--state-done-text:#6FCBA0;--state-done-rail:#6FCBA0;
 --state-overdue-bg:#3A1712;--state-overdue-text:#E88A78;--state-overdue-rail:#E88A78;
 --tag-bg:var(--green-800);--tag-text:var(--green-200);
---shadow-sm:0 1px 2px rgba(0,0,0,.4);--shadow-md:0 4px 12px rgba(0,0,0,.45);
---shadow-lg:0 14px 34px rgba(0,0,0,.55);
+--input-bg:#0A2015;--input-border:#4F8064;
+--halo-bg:radial-gradient(closest-side,var(--green-800) 0%,rgba(17,51,34,.5) 60%,transparent 100%);
+--shadow-sm:0 1px 2px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.25);
+--shadow-md:0 2px 6px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.4);
+--shadow-lg:0 4px 12px rgba(0,0,0,.4),0 28px 64px rgba(0,0,0,.55);
 }
 *,*::before,*::after{box-sizing:border-box;}
 body{margin:0;background:var(--bg-page);color:var(--text-primary);
@@ -131,8 +137,8 @@ line-height:1.6;}
 
 /* ---- buttons ---- */
 .btn{display:inline-flex;align-items:center;gap:var(--space-2);border:none;cursor:pointer;
-font:600 var(--size-sm)/1 var(--font-body);padding:var(--space-3) var(--space-5);
-border-radius:var(--radius-sm);transition:background var(--dur-fast) var(--ease-out),
+font:600 var(--size-md)/1 var(--font-body);padding:var(--space-3) var(--space-6);
+min-height:52px;border-radius:var(--radius-full);transition:background var(--dur-fast) var(--ease-out),
 transform var(--dur-fast) var(--ease-out);}
 .btn:active{transform:translateY(1px);}
 .btn-primary{background:var(--action-primary-bg);color:#fff;}
@@ -142,7 +148,7 @@ transform var(--dur-fast) var(--ease-out);}
 .btn-outline{background:transparent;color:var(--action-quiet-text);
 box-shadow:inset 0 0 0 1px var(--border-strong);}
 .btn-outline:hover{background:var(--action-quiet-bg-hover);}
-.btn-quiet{background:transparent;color:var(--action-quiet-text);padding-inline:var(--space-3);}
+.btn-quiet{background:transparent;color:var(--action-quiet-text);padding-inline:var(--space-4);min-height:44px;}
 .btn-quiet:hover{background:var(--action-quiet-bg-hover);}
 .btn:disabled{background:var(--bg-sunken);color:var(--slate-400);cursor:not-allowed;}
 .row{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center;}
@@ -151,15 +157,19 @@ box-shadow:inset 0 0 0 1px var(--border-strong);}
 .field{max-width:360px;}
 .field label{display:block;font-size:var(--size-sm);font-weight:600;margin-bottom:var(--space-2);}
 .field input{width:100%;font:400 var(--size-md)/1.4 var(--font-body);color:var(--text-primary);
-padding:var(--space-3) var(--space-4);background:var(--bg-surface);
-border:1px solid var(--border-default);border-radius:var(--radius-sm);}
+min-height:52px;padding:var(--space-3) var(--space-4);background:var(--input-bg);
+border:1px solid var(--input-border);border-radius:var(--radius-lg);
+transition:background var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out);}
+.field input:focus{background:var(--bg-surface);border-color:var(--border-focus);}
+.halo{width:168px;aspect-ratio:1;border-radius:50%;background:var(--halo-bg);display:grid;place-items:center;
+font:500 var(--size-2xs)/1.3 var(--font-mono);color:var(--text-muted);margin-top:var(--space-5);}
 .field input::placeholder{color:var(--slate-400);}
 .field .hint{font-size:var(--size-xs);color:var(--text-muted);margin-top:var(--space-2);}
 
 /* ---- cards ---- */
 .grid{display:grid;gap:var(--space-5);grid-template-columns:repeat(auto-fit,minmax(268px,1fr));}
 .card{background:var(--bg-surface);border:1px solid var(--border-subtle);
-border-radius:var(--radius-lg);padding:var(--space-5);box-shadow:var(--shadow-sm);
+border-radius:var(--radius-xl);padding:var(--space-5);box-shadow:var(--shadow-sm);
 transition:box-shadow var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out);}
 .card:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px);}
 .card h3{font-size:var(--size-lg);margin-bottom:var(--space-2);}
@@ -303,7 +313,7 @@ footer{padding:var(--space-8) 0 var(--space-10);color:var(--text-muted);font-siz
 
 <section>
   <div class="sechead"><span class="num">04</span><h2>Space &amp; shape</h2></div>
-  <p class="note">4px base. Steps 1–4 for inside components, 5–7 between components, 8–11 between page sections. Radius climbs with the size of the thing: 6px on buttons and inputs, 16px on cards, full only on badges and avatars.</p>
+  <p class="note">4px base. Steps 1–4 for inside components, 5–7 between components, 8–11 between page sections. Radius climbs with the size of the thing: 16px on inputs, 24px on cards, 32px on large panels, full on buttons, badges and avatars. Controls stand 52px tall; 44px is the floor. Shadows are two layers, wide and faint. Behind an illustration sits the halo — a backdrop, not a motif.</p>
   <div class="sp"><code>--space-1 / 4px</code><div class="bar" style="width:4px"></div></div>
   <div class="sp"><code>--space-2 / 8px</code><div class="bar" style="width:8px"></div></div>
   <div class="sp"><code>--space-3 / 12px</code><div class="bar" style="width:12px"></div></div>
@@ -315,6 +325,7 @@ footer{padding:var(--space-8) 0 var(--space-10);color:var(--text-muted);font-siz
   <div class="sp"><code>--space-9 / 64px</code><div class="bar" style="width:64px"></div></div>
   <div class="sp"><code>--space-10 / 80px</code><div class="bar" style="width:80px"></div></div>
   <div class="sp"><code>--space-11 / 112px</code><div class="bar" style="width:112px"></div></div>
+  <div class="halo">--halo-bg</div>
 </section>
 
 <section>
@@ -412,7 +423,7 @@ footer{padding:var(--space-8) 0 var(--space-10);color:var(--text-muted);font-siz
   <p class="note">Rules that keep the system from drifting once other people start building in it.</p>
   <ul style="color:var(--text-secondary);font-size:var(--size-sm);max-width:64ch;line-height:1.8;padding-left:var(--space-5)">
     <li>Components never reference a colour or shape primitive. Semantic tokens only.</li>
-    <li>Radius and elevation go through the semantic layer: <code>--surface-radius</code>, <code>--surface-radius-sm</code>, <code>--surface-radius-lg</code>, <code>--control-radius</code>, <code>--pill-radius</code>, <code>--elevation-raised</code>, <code>--elevation-floating</code>, <code>--elevation-overlay</code>. Never <code>--radius-*</code> or <code>--shadow-*</code> directly — both change in a rebrand.</li>
+    <li>Radius and elevation go through the semantic layer: <code>--surface-radius</code>, <code>--surface-radius-sm</code>, <code>--surface-radius-lg</code>, <code>--action-radius</code> (buttons), <code>--control-radius</code> (inputs, selects), <code>--pill-radius</code>, <code>--control-height</code>, <code>--elevation-raised</code>, <code>--elevation-floating</code>, <code>--elevation-overlay</code>. Never <code>--radius-*</code> or <code>--shadow-*</code> directly — both change in a rebrand.</li>
     <li>Spacing and type are the exception: <code>--space-5</code> and <code>--size-lg</code> already name their steps, so components reference them directly. There is no layer above them and there should not be one.</li>
     <li>"Primitive" means a raw token value. The shared component layer is <code>elements</code>, in <code>components/elements/</code>; everything above it is organised by feature.</li>
     <li>A class session's visual state comes from entitlement and schedule, never watch progress. A paid future class session that is not next up carries no badge — the absence of a state, not a fifth one.</li>
@@ -420,7 +431,7 @@ footer{padding:var(--space-8) 0 var(--space-10);color:var(--text-muted);font-siz
     <li>Mono is for code and numbers. Not for emphasis.</li>
     <li>No fifth status. If something doesn't fit the four, redesign the flow.</li>
     <li>The visual state <code>active</code> is not the enrollment status. In the database an enrolled learner is <code>enrolled</code>, never <code>active</code>.</li>
-    <li>The stepped rail is the only motif. Don't add a second.</li>
+    <li>The stepped rail is the only motif. Don't add a second. The halo behind an illustration is a backdrop, not a motif.</li>
     <li>Every interactive element has a visible focus ring and a 44px minimum touch target.</li>
     <li>Body copy stays within 68 characters per line.</li>
   </ul>

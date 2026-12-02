@@ -4,15 +4,23 @@
 
 .select {
   width: 100%;
-  min-height: 44px;
+  min-height: var(--control-height);
   padding: var(--space-3) var(--space-4);
-  background: var(--bg-surface);
+  background: var(--input-bg);
   color: var(--text-primary);
-  border: 1px solid var(--border-default);
+  border: 1px solid var(--input-border);
   border-radius: var(--control-radius);
   font-family: var(--font-body);
   font-size: var(--size-md);
   line-height: var(--leading-snug);
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.select:focus {
+  background: var(--bg-surface);
+  border-color: var(--border-focus);
 }
 
 .select:disabled {
@@ -21,6 +29,7 @@
   cursor: not-allowed;
 }
 
-.invalid {
+.invalid,
+.invalid:focus {
   border-color: var(--state-overdue-rail);
 }

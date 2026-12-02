@@ -143,7 +143,8 @@ Sequential integer IDs let anyone enumerate `/sessions/1`, `/sessions/2`.
 - **Mono is for code and numbers.** Not for emphasis.
 - **The stepped rail is the only motif.** Don't add a second. The payment
   schedule uses the rail — vertical, knots as instalments — not a separate
-  horizontal stepper.
+  horizontal stepper. The halo behind an illustration (`--halo-bg`) is a
+  backdrop, not a motif (D22).
 - Every interactive element: visible focus ring, 44px minimum touch target.
 - Body copy stays within 68 characters per line (`--measure`).
 

@@ -1,5 +1,5 @@
 /* ============================================================
-   Design tokens — v1.4
+   Design tokens — v1.5
    Portfolio + LMS. Deep green + ochre. Single source of truth.
    Layer 1 = primitives (raw values, never used directly in UI)
    Layer 2 = semantic (what the UI actually references)
@@ -8,6 +8,22 @@
    shared component layer — Button, Input, Card, Badge, Rail —
    is called ELEMENTS, so the two never collide in conversation
    or in a folder name.
+
+   v1.5 — softer, rounder, more generous (D22). No colour changed.
+   Buttons get their own radius, --action-radius, and become
+   pills; inputs and selects keep --control-radius at 16px. The
+   two no longer share one corner, so D14's single control radius
+   is split. Surfaces round up to 24px, large panels to 32px (new
+   --radius-2xl). Shadows become wide and faint, two layers, still
+   green-tinted. New: --control-height (52px; 44px stays the
+   floor), --input-bg and --input-border for filled fields, and
+   --halo-bg, the soft disc behind illustrations — a backdrop, not
+   a second motif, with --illo-layer-back, --illo-layer-mid and
+   --illo-speck for the illustration that sits on it.
+   --input-border is a new primitive, --slate-450,
+   because the old --line edge measured 1.29:1 against white and
+   a field's edge needs 3:1 (WCAG 1.4.11). It holds 3.14:1 on the
+   filled background and more on every surface around it.
 
    v1.4 — added a semantic shape and elevation layer:
    --surface-radius, --surface-radius-sm, --surface-radius-lg,
@@ -66,6 +82,7 @@
   --line-soft: #EBEFE7;
   --slate-700: #414A44;
   --slate-500: #6A7570;
+  --slate-450: #7F8983;
   --slate-400: #8E9791;
   --white:     #FFFFFF;
 
@@ -129,15 +146,18 @@
   --radius-md:   10px;
   --radius-lg:   16px;
   --radius-xl:   24px;
+  --radius-2xl:  32px;
   --radius-full: 999px;
 
   --border-hair: 1px;
   --border-firm: 2px;
 
   /* Shadows are green-tinted, never neutral grey */
-  --shadow-sm: 0 1px 2px rgba(6, 23, 16, 0.06);
-  --shadow-md: 0 4px 12px rgba(6, 23, 16, 0.08);
-  --shadow-lg: 0 14px 34px rgba(6, 23, 16, 0.12);
+  /* Two layers each: a tight contact shadow and a wide, faint
+     ambient one. The wide layer is what reads as "soft". */
+  --shadow-sm: 0 1px 2px rgba(6, 23, 16, 0.04), 0 4px 14px rgba(6, 23, 16, 0.05);
+  --shadow-md: 0 2px 6px rgba(6, 23, 16, 0.04), 0 12px 32px rgba(6, 23, 16, 0.08);
+  --shadow-lg: 0 4px 12px rgba(6, 23, 16, 0.05), 0 28px 64px rgba(6, 23, 16, 0.14);
   --shadow-focus: 0 0 0 3px var(--ochre-200);
 
   /* ---------- 1. PRIMITIVES: motion ---------- */
@@ -184,16 +204,31 @@
   --border-strong:  var(--green-200);
   --border-focus:   var(--ochre-500);
 
+  /* Fields — filled, with an edge that still measures 3:1 (D22) */
+  --input-bg:       var(--paper-alt);
+  --input-border:   var(--slate-450);
+
+  /* Halo — the soft disc behind an illustration. A backdrop, not a
+     motif: it carries no meaning and never repeats as a pattern. */
+  --halo-bg: radial-gradient(closest-side, var(--green-100) 0%, var(--green-050) 60%, transparent 100%);
+
+  /* Illustration — the layered cards and specks that sit on the halo */
+  --illo-layer-back:  var(--green-200);
+  --illo-layer-mid:   var(--green-100);
+  --illo-speck:       var(--green-300);
+
   /* Shape and elevation — name the job, not the step.
      --radius-md is not the semantic name for "a card's corner", and a flatter,
      sharper rebrand changes radius and elevation while leaving the spacing
      scale untouched. Components reference these, never --radius-* or
      --shadow-* directly. */
-  --surface-radius:     var(--radius-md);
-  --surface-radius-sm:  var(--radius-sm);
-  --surface-radius-lg:  var(--radius-lg);
-  --control-radius:     var(--radius-sm);
+  --surface-radius:     var(--radius-xl);
+  --surface-radius-sm:  var(--radius-lg);
+  --surface-radius-lg:  var(--radius-2xl);
+  --action-radius:      var(--radius-full);  /* buttons — D22 */
+  --control-radius:     var(--radius-lg);    /* inputs, selects — D22 */
   --pill-radius:        var(--radius-full);
+  --control-height:     3.25rem;              /* 52px; 44px is the floor */
   --elevation-raised:   var(--shadow-sm);
   --elevation-floating: var(--shadow-md);
   --elevation-overlay:  var(--shadow-lg);
@@ -245,6 +280,13 @@
   --border-subtle:  #163020;
   --border-strong:  var(--green-700);
 
+  --input-bg:       #0A2015;
+  --input-border:   #4F8064;
+  --halo-bg: radial-gradient(closest-side, var(--green-800) 0%, rgba(17, 51, 34, 0.5) 60%, transparent 100%);
+  --illo-layer-back:  var(--green-700);
+  --illo-layer-mid:   var(--green-800);
+  --illo-speck:       #4F8064;
+
   --action-primary-bg:       var(--green-500);
   --action-primary-bg-hover: var(--green-400);
   --action-quiet-text:       var(--green-300);
@@ -265,9 +307,9 @@
   --tag-bg:   var(--green-800);
   --tag-text: var(--green-200);
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.55);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 14px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.35), 0 12px 32px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.4), 0 28px 64px rgba(0, 0, 0, 0.55);
 }
 
 /* ---------- Quality floor ---------- */

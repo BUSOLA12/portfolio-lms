@@ -1,17 +1,28 @@
-/* Input. --control-radius per D14; the placeholder colour is --text-muted,
-   where the reference used the --slate-400 primitive. */
+/* Input. --control-radius per D14; filled per D22, with an --input-border that
+   still holds 3:1 against the fill and the surface around it. The placeholder
+   colour is --text-muted, where the reference used the --slate-400 primitive. */
 
 .input {
   width: 100%;
-  min-height: 44px;
+  min-height: var(--control-height);
   padding: var(--space-3) var(--space-4);
-  background: var(--bg-surface);
+  background: var(--input-bg);
   color: var(--text-primary);
-  border: 1px solid var(--border-default);
+  border: 1px solid var(--input-border);
   border-radius: var(--control-radius);
   font-family: var(--font-body);
   font-size: var(--size-md);
   line-height: var(--leading-snug);
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+/* A focused field lifts out of its fill onto the surface colour and its edge
+   takes the focus colour; the global focus ring still draws outside it. */
+.input:focus {
+  background: var(--bg-surface);
+  border-color: var(--border-focus);
 }
 
 .input::placeholder {
@@ -28,6 +39,7 @@
    through a course; this describes a field that has not been filled in
    correctly, which is a different vocabulary and borrows the overdue colour
    rather than adding a fifth state to the domain one. */
-.invalid {
+.invalid,
+.invalid:focus {
   border-color: var(--state-overdue-rail);
 }
