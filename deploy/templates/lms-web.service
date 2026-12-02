@@ -1,0 +1,23 @@
+[Unit]
+Description=portfolio-lms web app (Next.js)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=${APP_USER}
+Group=${APP_USER}
+WorkingDirectory=${APP_DIR}/apps/web
+EnvironmentFile=${ENV_DIR}/web.env
+# Bound to localhost: only Caddy reaches it, over HTTPS from outside.
+ExecStart=/usr/bin/node ${APP_DIR}/node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000
+Restart=always
+RestartSec=5
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

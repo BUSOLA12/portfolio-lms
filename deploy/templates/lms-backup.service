@@ -1,0 +1,10 @@
+[Unit]
+Description=portfolio-lms nightly database backup
+Requires=postgresql.service
+After=postgresql.service
+
+[Service]
+Type=oneshot
+Environment=DB_NAME=${DB_NAME}
+Environment=BACKUP_DIR=${BACKUP_DIR}
+ExecStart=/usr/local/bin/lms-backup

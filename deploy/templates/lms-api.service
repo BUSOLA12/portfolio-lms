@@ -1,0 +1,25 @@
+[Unit]
+Description=portfolio-lms API (Express)
+After=network-online.target postgresql.service
+Wants=network-online.target
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=${APP_USER}
+Group=${APP_USER}
+WorkingDirectory=${APP_DIR}/apps/api
+EnvironmentFile=${ENV_DIR}/api.env
+ExecStart=/usr/bin/node src/server.js
+Restart=always
+RestartSec=5
+# The API shuts down gracefully on SIGTERM (step 0.2); give it time to.
+TimeoutStopSec=20
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

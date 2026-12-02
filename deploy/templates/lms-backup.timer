@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the portfolio-lms database backup nightly
+
+[Timer]
+# 02:30 server time (UTC on cloud images), 03:30 in Lagos.
+OnCalendar=*-*-* 02:30:00
+# If the server was off at 02:30, run as soon as it is back.
+Persistent=true
+
+[Install]
+WantedBy=timers.target
