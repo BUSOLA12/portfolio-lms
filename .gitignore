@@ -10,6 +10,10 @@ node_modules/
 .next/
 out/
 next-env.d.ts
+# Agent notes `next dev` writes and rewrites on every run. Scoped to apps/web:
+# the root CLAUDE.md is the project's authoritative rules and stays tracked.
+apps/web/AGENTS.md
+apps/web/CLAUDE.md
 
 # Build output
 dist/
