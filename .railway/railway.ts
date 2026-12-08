@@ -34,6 +34,8 @@ export default defineRailway(() => {
       EMAIL_PROVIDER: "resend",
       EMAIL_API_KEY: preserve(),
       EMAIL_FROM: "noreply@greenatetech.com",
+      GOOGLE_CLIENT_ID: preserve(),
+      GOOGLE_CLIENT_SECRET: preserve(),
     },
   });
 

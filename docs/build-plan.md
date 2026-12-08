@@ -405,6 +405,49 @@ site; Greenate Learning is what learners, guardians and the admin see.
 - **Not changed:** the emails. They name no brand today; adding one is copy,
   and waits for your wording.
 
+**D25. "Continue with Google" is a second way in, beside email and password,
+not a replacement.** Your decision. Faster on a phone, no password to forget,
+and the address arrives already verified by Google. Built as steps 1.13 to 1.20.
+
+- **The API runs the exchange with Google and then issues an ordinary
+  `auth_sessions` row.** Google proves who the person is once; it never holds the
+  session. Rule 5 is untouched: suspension still bites on the next request.
+- **A Google account is matched on Google's permanent ID (`sub`), never on the
+  email alone,** because a person can change the email on their Google account.
+  The link lives in a new table, `auth_identities` (provider, subject, user).
+- **Matching, in order:**
+
+  | Who arrives                              | Outcome                                                                      |
+  | ---------------------------------------- | ---------------------------------------------------------------------------- |
+  | Google ID already linked                 | Signed in                                                                    |
+  | Google's email is not verified by Google | Refused                                                                      |
+  | Same email, `enabled`, verified          | Google linked, signed in                                                     |
+  | Same email, `pending` guardian stub      | Counts as the claim (D18): `enabled`, `email_verified_at` stamped, signed in |
+  | Same email, `enabled`, never verified    | Linked; password hash cleared and every auth session revoked; stamped        |
+  | Same email, `suspended`                  | Refused, as with a password                                                  |
+  | No account                               | "Finish your account": who is registering, guardian fields; then created     |
+
+- **The never-verified row is deliberate.** Anyone can register an address they
+  don't own and never verify it. When the real owner proves the address through
+  Google, the squatter's password and auth sessions are removed so they are
+  locked out.
+- **A new user still answers "Who is registering?"** with the guardian fields,
+  the same discriminated union as 1.3, minus the password. The guardian stub and
+  invitation follow exactly as at 1.4 and 1.6.
+- **A Google-only user can add a password** through the existing reset at 1.8.
+  No new flow.
+- **The admin may use Google too.** Your choice, by accepting the default
+  offered; say if you want the admin limited to password sign-in.
+- **In-app browsers are a known gap.** Google refuses its sign-in inside
+  WhatsApp's and Instagram's in-app browsers, which is where many learners will
+  open a link. There the button is replaced by a message to open the page in the
+  phone's browser; email and password still work in place.
+- **Google requires a Privacy Policy and Terms** before it shows the app's name
+  and logo on its consent screen. Drafts are in `docs/legal/`, written for your
+  edits; every square-bracketed item is yours to decide.
+- **Copy on the new screens is drafted for your approval** before 1.19 builds
+  them, as at 1.6 and 1.11.
+
 ---
 
 ## Stage 0 — Foundation
@@ -717,6 +760,59 @@ rather than assumed; say if you want it folded into stage 1 instead.
 - **Decided during the step — only an `enabled` account may verify.** A suspended account should not be able to complete anything, and a `pending` stub has an invitation to claim rather than an address to confirm — D18 stamps verification as part of that claim. Both fall into the same indistinguishable failure as an expired token.
 - **Decided during the step — the token travels in a POST body, not the query string.** A `GET /auth/verify?token=…` would put a live credential in the API's access log and in any proxy between the two. The landing page 1.11 builds reads the token from its own URL and posts it, which keeps it out of the server logs on this side.
 - **Open: `WEB_ORIGIN` must be set in Railway.** The same shape as 1.9's `TRUST_PROXY` note and with the opposite failure: unset, the boundary defaults closed and every screen 1.11 builds is refused. It is in `.env.example`; Railway variables are set separately, and `production` still holds none.
+
+### 1.13 Google Cloud setup — **DONE, except publishing**
+
+- **Builds:** nothing in the repository. A Google Cloud project with an OAuth consent screen for Greenate Learning and a web OAuth client.
+- **Who:** you, guided step by step. The client ID and secret go straight into Railway's `api` variables as `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, never into chat or a commit.
+- **Done when:** the client exists with `https://api.greenatetech.com/auth/google/callback` (and the local equivalent) as its redirect URIs, and both variables are set on `api`.
+- **Depends on:** nothing. Runs alongside 1.15 to 1.18. Publishing the consent screen with the name and logo needs 1.14 live.
+- **Verified:** both variables are set on Railway's `api` service, with the expected shapes (a client ID ending `.apps.googleusercontent.com`, a secret starting `GOCSPX-`, no stray whitespace), and the redeploy succeeded. The same two are in the local `apps/api/.env`. Checked without printing either value. Scopes are `openid`, `userinfo.email` and `userinfo.profile` only.
+- **Declared in `.railway/railway.ts` with `preserve()`.** That file deletes anything it doesn't list on apply, so without the declaration the next `config apply` would have wiped both keys. `config plan` reports the configuration already up to date. `apps/api/.env.example` names both, without values.
+- **Open: the app is still in Testing.** Google won't publish until the Branding page has a home page and Privacy Policy and Terms links, so it waits for 1.14. Until then only the test users added under Audience can sign in with Google, which is enough for building and testing 1.15 to 1.19. After 1.14: fill in Branding (name, logo, links, the `greenatetech.com` authorised domain), publish, and request brand verification so the logo shows.
+
+### 1.14 Privacy Policy and Terms pages
+
+- **Builds:** `/privacy` and `/terms`, rendering the approved text from `docs/legal/`.
+- **Who:** you edit and approve the drafts; then the pages are built.
+- **Done when:** both pages are live and linked from the auth screens' footer.
+- **Depends on:** your approved text. Nothing else.
+
+### 1.15 Identity link schema
+
+- **Builds:** `auth_identities` (UUID v7 id, `user_id`, `provider`, `subject`, `created_at`), unique on (`provider`, `subject`).
+- **Done when:** the migration applies and a user can hold one Google identity.
+- **Depends on:** 1.1.
+
+### 1.16 Google sign-in exchange
+
+- **Builds:** `GET /auth/google` (sends the person to Google with `state`, a nonce and PKCE held in a short-lived httpOnly cookie) and `GET /auth/google/callback` (checks `state`, exchanges the code server-to-server, verifies the ID token's signature, issuer, audience, expiry and nonce).
+- **Done when:** a forged, replayed or mismatched callback is refused, and a genuine one yields Google's `sub`, email, `email_verified` and name to the service layer.
+- **Depends on:** 1.13 for real credentials; tests run against a stubbed Google.
+
+### 1.17 Account matching
+
+- **Builds:** the D25 matching table as one service, ending in an ordinary `auth_sessions` row and the same cookie as 1.8.
+- **Done when:** every row of the D25 table has its own passing test, including the claim and the squatter case.
+- **Depends on:** 1.15, 1.16.
+
+### 1.18 Finish sign-up for new Google users
+
+- **Builds:** a short-lived pending sign-up holding Google's verified name and email, and the endpoint that completes it with "Who is registering?" and the guardian fields.
+- **Done when:** a new Google user becomes an `enabled`, verified learner; with a guardian, the stub and invitation are created exactly as at 1.4 and 1.6.
+- **Depends on:** 1.17.
+
+### 1.19 Google on the auth screens
+
+- **Builds:** "Continue with Google" on log in, register and claim; the "Finish your account" screen; messages for cancelled, refused and in-app-browser cases.
+- **Done when:** each screen works on a phone, with copy you approved.
+- **Depends on:** 1.11, 1.18.
+
+### 1.20 Live check on a phone
+
+- **Builds:** nothing new.
+- **Done when:** on your phone, a new user, an existing user and an unclaimed guardian each get in with Google, and a link opened from WhatsApp shows the open-in-browser message.
+- **Depends on:** 1.13, 1.14 and 1.19 deployed.
 
 ---
 
@@ -1209,6 +1305,14 @@ entitlement check · the cohort capacity number.
 unlock — brief §8 raises it, and the four conditions as written say no, so
 confirm that is what you want · the guardian summary send day and time · the
 `project_type`, `budget_range` and `timeline` option lists.
+
+**Legal text (D25):** every square-bracketed item in `docs/legal/privacy-policy.md`
+and `docs/legal/terms.md`, chiefly the business's legal name, contact email and
+address, the refund policy, data retention after an account closes, and the
+minimum learner age. That last item ties to registration. The Nigeria Data
+Protection Act requires a parent's or guardian's consent before a child's data is
+processed, but today a learner under 18 can register and the guardian is only
+invited afterwards.
 
 **Infrastructure:** file upload storage for `submissions.file_ref`, which no
 document mentions · whether the API sits on a subdomain of the web app, which
