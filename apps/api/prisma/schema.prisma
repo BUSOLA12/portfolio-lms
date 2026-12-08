@@ -74,8 +74,52 @@ model User {
   emailLog          EmailLog[]
   guardianshipsHeld Guardianship[] @relation("GuardianshipGuardian")
   guardianshipsOver Guardianship[] @relation("GuardianshipLearner")
+  authIdentities    AuthIdentity[]
 
   @@map("users")
+}
+
+/// A way of signing in that another provider vouches for (D25). One value
+/// today; adding a provider is an additive migration.
+enum AuthProvider {
+  google
+
+  @@map("auth_provider")
+}
+
+/// "This provider's account belongs to this user" — D25, step 1.15.
+///
+/// A table and not a `google_sub` column on `users`: the users table holds
+/// facts about the person, and how they sign in is a separate fact, as
+/// `auth_sessions` and `one_time_tokens` already are. A second provider is
+/// then more rows rather than another mostly-empty column.
+///
+/// Nothing else from the provider is kept — no email copy, no picture, no
+/// provider tokens. The provider proves who someone is at sign-in; that is all
+/// this needs to remember.
+model AuthIdentity {
+  id String @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+
+  userId String @map("user_id") @db.Uuid
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  provider AuthProvider
+
+  /// The provider's permanent ID for the person (Google's `sub`). Never the
+  /// email: a person can change the email on their Google account.
+  subject String
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  /// One provider account belongs to at most one user. Without it, one Google
+  /// account could open two users and sign-in would pick whichever row came
+  /// back first. Also what makes the lookup a single-row read.
+  @@unique([provider, subject])
+  /// One user links at most one account per provider. Leads with user_id, so
+  /// it also serves the cascade and "this user's identities" without a
+  /// separate index.
+  @@unique([userId, provider])
+  @@map("auth_identities")
 }
 
 /// A login session. CLAUDE.md rule 5: database sessions, not JWTs — suspension

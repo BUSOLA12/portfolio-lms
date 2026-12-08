@@ -778,11 +778,18 @@ rather than assumed; say if you want it folded into stage 1 instead.
 - **Done when:** both pages are live and linked from the auth screens' footer.
 - **Depends on:** your approved text. Nothing else.
 
-### 1.15 Identity link schema
+### 1.15 Identity link schema — **DONE**
 
 - **Builds:** `auth_identities` (UUID v7 id, `user_id`, `provider`, `subject`, `created_at`), unique on (`provider`, `subject`).
+- **Files:** `apps/api/prisma/schema.prisma` (the `AuthIdentity` model, the `AuthProvider` enum and the back-relation on `User`), `apps/api/prisma/migrations/20261208153648_auth_identities/`, `apps/api/src/repositories/authIdentityRepository.js` (`findIdentity`, `linkIdentity`) and `apps/api/test/authIdentity.test.js`. Also `apps/api/package.json`, for the test-script fix below.
 - **Done when:** the migration applies and a user can hold one Google identity.
 - **Depends on:** 1.1.
+- **Verified:** `npm test` runs 123 tests across 30 suites, **123 pass, 0 fail**, 8 of them new. Covered: a link saved and found again by Google ID with its user; nothing found for an unlinked ID; one Google account refused for a second user, with the first link intact; a second Google account refused for the same user; two simultaneous links to the same Google account produce exactly one winner and one P2002; the link goes when the user is deleted; ids are UUID v7; and a link written inside a caller's transaction rolls back with it. Separately, all five migrations applied cleanly to an empty scratch database, the path production takes through `migrate deploy`, which was then dropped. `npm run lint` exits 0; `npm run format:check` reports all matched files clean.
+- **Decided during the step — a second unique index, on (`user_id`, `provider`).** The done-when's "one Google identity" per user needed a rule of its own; the plan named only (`provider`, `subject`). It leads with `user_id`, so it also serves the cascade and no separate `user_id` index was added, unlike `auth_sessions` and `one_time_tokens`. A consequence: changing the linked Google account needs an unlink, which D25 doesn't include. Until it does, the admin removes the row by hand.
+- **Decided during the step — the repository inserts without checking first.** A violated rule surfaces as Prisma's P2002, and 1.17 decides what it means (a second tap by the same person signs them in; another user's Google account is refused). Checking first would reopen the race the indexes close.
+- **Decided during the step — nothing else from Google is stored.** No email copy, picture or Google tokens: Google proves who someone is at sign-in, and that is all the row needs to remember. It also keeps the privacy policy draft's claim true.
+- **Development now runs on a local PostgreSQL 18.7,** a Windows service on this machine, with database `portfolio_lms`. The previous development database went with the old Railway account, and the new project holds only production, which tests must never touch. A side effect: the suite takes about a minute instead of crawling over Railway's TCP proxy, which caused three of the four faults recorded at 1.12.
+- **Fixed during the step — `npm test` found no tests on Windows and reported success.** npm runs scripts through `cmd.exe`, which passes single quotes through literally, so the glob `'test/**/*.test.js'` matched nothing and Node reported 0 tests with exit 0. Now double-quoted, which both shells honour. A broken run looks broken again.
 
 ### 1.16 Google sign-in exchange
 
