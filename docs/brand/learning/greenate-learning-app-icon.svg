@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Greenate Learning">
+  <title>Greenate Learning</title>
+  <rect width="120" height="120" fill="#061710"/>
+  <g transform="translate(21 21) scale(0.65)">
+    <polygon points="60,6 104,22 60,38 16,22" fill="#F0F8F3"/>
+    <path d="M92 28.5 V43" stroke="#F0F8F3" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <circle cx="92" cy="46" r="3.6" fill="#F0F8F3"/>
+    <path d="M75.32 58.14 A20 20 0 1 0 80 71 H62" stroke="#4FA37A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M14 94 Q38 96 58 110" stroke="#F0F8F3" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <path d="M62 110 Q82 96 106 94" stroke="#4FA37A" stroke-width="6" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>

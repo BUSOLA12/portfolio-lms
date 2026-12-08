@@ -362,6 +362,49 @@ component rewrite. tokens.css v1.5, tokens.json 1.5.0.
 Applied to Button, Input and Select. Card and Toast changed with no edit, by
 reading the semantic tokens they already used — which is D14 paying out.
 
+**D23. The Greenate Tech mark is the badge: the rail's knot as a solid diamond,
+with the G cut out of it and a small ochre knot at the G's bar.** Chosen by you
+from eight directions drawn from the design system. It belongs to the company,
+not to the LMS, whose own name is still open.
+
+- **In the app it is a component, `BrandMark`,** coloured from semantic tokens
+  (`--action-primary-bg`, `--bg-accent`), so it follows the theme and passes the
+  primitive guard. The cut-out G is drawn in the surface colour behind it; a
+  badge placed on another surface sets `--brand-mark-cut`.
+- **Outside the app it is a set of files** in `docs/brand/`, where the G is a
+  true transparent cut-out so the mark works on any background.
+- **The favicon is a separate, simplified drawing:** a bolder G and no ochre
+  knot. The knot would be one blurred pixel at 16 pixels.
+- **The ochre knot counts as its region's one ochre element** wherever the
+  badge appears.
+- **The badge marks the company side only:** the marketing site, its tab icon
+  (`public/brand/tech-icon.svg`) and client-facing material. The LMS screens
+  carry Greenate Learning instead, per D24.
+
+**D24. The LMS is Greenate Learning; its mark is a graduation cap over a G,
+above an open book.** Your choice, from your own Design canvas "Greenate
+Learning – Modern Logo". Greenate Tech stays the company and the marketing
+site; Greenate Learning is what learners, guardians and the admin see.
+
+- **Recoloured to the design system, by your decision.** The canvas used
+  #0B3D2E, #16A34A and #4ADE80, none of which the app's buttons and links
+  use. The drawing is unchanged; its colours come from two new semantic
+  tokens, `--brand-ink` (the cap and left page) and `--brand-green` (the G and
+  right page), aliasing green-950 and green-600, with light ink and green-400
+  in dark mode. tokens.css v1.6, tokens.json 1.6.0. No new colour.
+- **The wordmark is Bricolage Grotesque, by your decision,** not the canvas's
+  Outfit. Outfit would add a font download to every page against the
+  performance budget; Bricolage is already loaded for headings.
+- **Below 40 pixels the mark is the canvas's compact drawing:** no tassel, and
+  heavier strokes. `LearningMark` switches on its own.
+- **Each section names its own brand.** `lib/brands.js` holds both brands'
+  titles and icons. The root layout carries Greenate Tech; the (auth), (app)
+  and (admin) layouts carry Greenate Learning, so a tab or a home-screen
+  shortcut names the product the person is in. Brand files are in
+  `docs/brand/` and `docs/brand/learning/`.
+- **Not changed:** the emails. They name no brand today; adding one is copy,
+  and waits for your wording.
+
 ---
 
 ## Stage 0 — Foundation

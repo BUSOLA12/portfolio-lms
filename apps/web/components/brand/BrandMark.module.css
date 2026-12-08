@@ -1,0 +1,34 @@
+/* The brand marks: BrandMark (Greenate Tech, D23) and LearningMark (Greenate
+   Learning, D24). Semantic tokens only, per the primitive guard. The badge's
+   ochre knot is its one accent; a screen region holding it should spend its
+   ochre here or elsewhere, not both. */
+
+.mark {
+  display: block;
+  flex: none;
+}
+
+.badge {
+  fill: var(--action-primary-bg);
+}
+
+.cut {
+  stroke: var(--brand-mark-cut, var(--bg-page));
+}
+
+.knot {
+  fill: var(--bg-accent);
+}
+
+/* Greenate Learning mark (D24). */
+.learning-ink {
+  fill: var(--brand-ink);
+}
+
+.learning-ink-line {
+  stroke: var(--brand-ink);
+}
+
+.learning-green-line {
+  stroke: var(--brand-green);
+}

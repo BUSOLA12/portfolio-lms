@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 import { Badge } from '../elements/Badge/Badge.js';
+import { LearningMark } from '../brand/LearningMark.js';
 import { HaloArt } from './HaloArt.js';
 import styles from './AuthShell.module.css';
 
@@ -43,8 +44,10 @@ function BackButton() {
 export function Wordmark() {
   return (
     <Link href="/" className={styles.wordmark}>
-      <span className={styles.mark} aria-hidden="true" />
-      Greenate Tech
+      <LearningMark size={30} />
+      <span>
+        Greenate <span className={styles['wordmark-learning']}>Learning</span>
+      </span>
     </Link>
   );
 }

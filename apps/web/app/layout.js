@@ -8,12 +8,10 @@
 // mechanism that sets that attribute is not part of this step.
 
 import './globals.css';
+import { techMetadata } from '../lib/brands.js';
 
 export const metadata = {
-  title: {
-    default: 'Portfolio + LMS',
-    template: '%s · Portfolio + LMS',
-  },
+  ...techMetadata,
   description:
     'Software services and training cohorts. Two audiences, kept as separate journeys.',
 };

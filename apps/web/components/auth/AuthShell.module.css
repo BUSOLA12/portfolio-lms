@@ -55,13 +55,11 @@
   text-decoration: none;
 }
 
-/* The diamond is the rail's knot — the one motif, used here as the mark. */
-.mark {
-  width: 11px;
-  height: 11px;
-  border-radius: 3px;
-  background: var(--action-primary-bg);
-  transform: rotate(45deg);
+/* "Learning" sits lighter, in the brand green, as in the Greenate Learning
+   lockup (D24). The auth screens belong to the LMS, so they carry its name. */
+.wordmark-learning {
+  font-weight: var(--weight-medium);
+  color: var(--brand-green);
 }
 
 .header-link,

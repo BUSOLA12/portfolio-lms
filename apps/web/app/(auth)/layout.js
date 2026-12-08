@@ -7,9 +7,11 @@
 //
 // Never indexed: three of these pages carry single-use tokens in their URLs.
 
+import { learningMetadata } from '../../lib/brands.js';
 import { QueryProvider } from '../../lib/queryClient.js';
 
 export const metadata = {
+  ...learningMetadata,
   robots: { index: false, follow: false },
 };
 

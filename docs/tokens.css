@@ -1,5 +1,5 @@
 /* ============================================================
-   Design tokens — v1.5
+   Design tokens — v1.6
    Portfolio + LMS. Deep green + ochre. Single source of truth.
    Layer 1 = primitives (raw values, never used directly in UI)
    Layer 2 = semantic (what the UI actually references)
@@ -8,6 +8,10 @@
    shared component layer — Button, Input, Card, Badge, Rail —
    is called ELEMENTS, so the two never collide in conversation
    or in a folder name.
+
+   v1.6 — --brand-ink and --brand-green colour the Greenate Learning
+   mark (D24): the cap and left page in ink, the G and right page in
+   green. Both are existing primitives; no new colour.
 
    v1.5 — softer, rounder, more generous (D22). No colour changed.
    Buttons get their own radius, --action-radius, and become
@@ -217,6 +221,10 @@
   --illo-layer-mid:   var(--green-100);
   --illo-speck:       var(--green-300);
 
+  /* Brand — the Greenate Learning mark (D24) */
+  --brand-ink:        var(--green-950);
+  --brand-green:      var(--green-600);
+
   /* Shape and elevation — name the job, not the step.
      --radius-md is not the semantic name for "a card's corner", and a flatter,
      sharper rebrand changes radius and elevation while leaving the spacing
@@ -286,6 +294,8 @@
   --illo-layer-back:  var(--green-700);
   --illo-layer-mid:   var(--green-800);
   --illo-speck:       #4F8064;
+  --brand-ink:        #EDF3EE;
+  --brand-green:      var(--green-400);
 
   --action-primary-bg:       var(--green-500);
   --action-primary-bg-hover: var(--green-400);

@@ -4,6 +4,9 @@ Portfolio website with an integrated LMS module, for a software engineer who als
 runs paid training cohorts. Two audiences: **clients** (software services) and
 **learners** (training). Never collapse them into one word or one journey.
 
+Two brands follow the same split: **Greenate Tech** is the company and the
+marketing site; **Greenate Learning** is the LMS (D23, D24).
+
 Read this before writing code. The rules here are decisions, not suggestions —
 several exist because the obvious approach is wrong for this product.
 
