@@ -1,0 +1,113 @@
+// "Continue with Google" request handling (D25, step 1.16).
+//
+// Both routes are browser navigations, not fetch calls, so neither answers in
+// JSON: every outcome is a redirect, back to Google or to the web app's login
+// page with a `google` query value the screens at 1.19 turn into a message.
+//
+//   cancelled    the person pressed Cancel on Google's screen
+//   failed       a check failed, or Google could not be reached
+//   unavailable  Google sign-in is not configured, or (until 1.17) there is
+//                nothing yet to sign a verified person in with
+//
+// Which check failed is written to the server log and never into the URL.
+
+import {
+  FLOW_COOKIE_NAME,
+  FLOW_COOKIE_PATH,
+  FLOW_TTL_SECONDS,
+  GoogleSignInError,
+  beginGoogleSignIn,
+  finishGoogleSignIn,
+  googleSignInConfigured,
+} from '../services/googleOAuthService.js';
+import { authCookieOptions } from '../services/authSessionService.js';
+
+// The web app's login page. WEB_ORIGIN may list several origins (1.12); the
+// first is the canonical one. Unset, the redirect stays on the API, where the
+// 404 is at least not misleading.
+function loginPage(outcome) {
+  const origin = (process.env.WEB_ORIGIN ?? '').split(',')[0].trim().replace(/\/+$/, '');
+  return `${origin}/login?google=${outcome}`;
+}
+
+// The flow cookie follows the auth cookie's Secure rule (D20), but not its
+// SameSite or domain. Lax always: Google's redirect back is a top-level
+// navigation from another site, which Lax admits and Strict would not. And
+// host-only: it is read by the API alone, on the path the callback is under.
+function flowCookieOptions() {
+  return {
+    httpOnly: true,
+    secure: authCookieOptions().secure,
+    sameSite: 'lax',
+    path: FLOW_COOKIE_PATH,
+  };
+}
+
+function readFlowCookie(req) {
+  for (const pair of (req.headers?.cookie ?? '').split(';')) {
+    const separator = pair.indexOf('=');
+    if (separator !== -1 && pair.slice(0, separator).trim() === FLOW_COOKIE_NAME) {
+      return pair.slice(separator + 1).trim() || null;
+    }
+  }
+  return null;
+}
+
+// Redirects carrying sign-in state must never be cached by anything between.
+function redirect(res, location) {
+  res.set('Cache-Control', 'no-store');
+  res.redirect(302, location);
+}
+
+export function startGoogleSignIn(req, res) {
+  if (!googleSignInConfigured()) {
+    redirect(res, loginPage('unavailable'));
+    return;
+  }
+
+  const { url, cookieValue } = beginGoogleSignIn();
+  res.cookie(FLOW_COOKIE_NAME, cookieValue, {
+    ...flowCookieOptions(),
+    maxAge: FLOW_TTL_SECONDS * 1000,
+  });
+  redirect(res, url);
+}
+
+export async function googleCallback(req, res, next) {
+  const cookieValue = readFlowCookie(req);
+
+  // Single use, whatever happens next. This is what makes a replayed callback
+  // fail: the second arrival finds no cookie.
+  res.clearCookie(FLOW_COOKIE_NAME, flowCookieOptions());
+
+  // Google reports a refusal on the person's part as `error=access_denied`.
+  if (req.query.error !== undefined) {
+    redirect(
+      res,
+      loginPage(req.query.error === 'access_denied' ? 'cancelled' : 'failed'),
+    );
+    return;
+  }
+
+  if (!googleSignInConfigured()) {
+    redirect(res, loginPage('unavailable'));
+    return;
+  }
+
+  try {
+    await finishGoogleSignIn({ query: req.query, cookieValue });
+  } catch (error) {
+    if (!(error instanceof GoogleSignInError)) {
+      next(error);
+      return;
+    }
+    console.warn(error.message);
+    redirect(res, loginPage('failed'));
+    return;
+  }
+
+  // Step 1.16 stops here, by design. The person is a verified Google user, but
+  // matching them to an account is step 1.17, and until it exists there is
+  // nothing to sign them in to. No account has been read or written.
+  redirect(res, loginPage('unavailable'));
+}

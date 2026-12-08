@@ -21,6 +21,13 @@
 process.env.EMAIL_PROVIDER = 'console';
 process.env.EMAIL_API_KEY = 'blocked-by-test-setup';
 
+// The same two locks for Google sign-in (1.16). `.env` holds the real OAuth
+// client; a suite must never trade a code with Google using it. These values
+// cannot authenticate, and the Google suites intercept Google's hosts besides.
+process.env.GOOGLE_CLIENT_ID = 'test-client.apps.googleusercontent.com';
+process.env.GOOGLE_CLIENT_SECRET = 'blocked-by-test-setup';
+process.env.GOOGLE_REDIRECT_URI = 'https://api.example.invalid/auth/google/callback';
+
 // Deterministic values for the fields templates and links read, so no suite
 // depends on what happens to be in .env.
 process.env.EMAIL_FROM = 'Tests <tests@example.invalid>';

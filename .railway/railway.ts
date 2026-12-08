@@ -36,6 +36,7 @@ export default defineRailway(() => {
       EMAIL_FROM: "noreply@greenatetech.com",
       GOOGLE_CLIENT_ID: preserve(),
       GOOGLE_CLIENT_SECRET: preserve(),
+      GOOGLE_REDIRECT_URI: "https://api.greenatetech.com/auth/google/callback",
     },
   });
 

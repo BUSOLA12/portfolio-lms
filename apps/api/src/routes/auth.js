@@ -1,6 +1,7 @@
 // Auth routes.
 //
-// Registration, the guardian claim, the session pair, and password reset.
+// Registration, the guardian claim, the session pair, password reset, and
+// "Continue with Google" (D25).
 //
 // Every route here is unauthenticated and most of them either check a
 // credential or send an email, so the whole router carries a generous
@@ -22,6 +23,10 @@ import {
   verifyEmail,
   resendInvitation,
 } from '../controllers/authController.js';
+import {
+  googleCallback,
+  startGoogleSignIn,
+} from '../controllers/googleAuthController.js';
 import { requireAuth } from '../middleware/requireAuth.js';
 import {
   authAddressLimiter,
@@ -46,5 +51,12 @@ router.get('/me', requireAuth, me);
 
 router.post('/password-reset', emailDispatchLimiter, requestReset);
 router.post('/password-reset/complete', claimLimiter, completeReset);
+
+// Google sign-in. Both are browser navigations answered with redirects. The
+// claim limiter's budget fits: each attempt is one start and one callback, and
+// the callback makes two outbound calls to Google that a caller should not be
+// able to drive without limit.
+router.get('/google', claimLimiter, startGoogleSignIn);
+router.get('/google/callback', claimLimiter, googleCallback);
 
 export default router;
