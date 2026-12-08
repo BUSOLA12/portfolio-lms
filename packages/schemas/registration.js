@@ -111,6 +111,31 @@ export const registrationSchema = z
   });
 
 /**
+ * Finishing a Google sign-up (D25, step 1.18): the same "who is registering?"
+ * question and guardian fields as `registrationSchema`, built from the same
+ * pieces so the two forms cannot drift.
+ *
+ * No email and no password. The email is the one Google verified, carried in
+ * the API's signed sign-up cookie, not something the form may change; and a
+ * Google account needs no password. For the same reason the check that a
+ * guardian's address differs from the learner's is made by the API, against
+ * Google's address, rather than here.
+ */
+export const googleSignUpSchema = z.discriminatedUnion('relationship', [
+  z.object({
+    relationship: z.literal('self'),
+    fullName,
+    phone: phone.optional(),
+  }),
+  z.object({
+    relationship: z.literal('guardian'),
+    fullName,
+    phone: phone.optional(),
+    guardian: guardianDetails.prefault({}),
+  }),
+]);
+
+/**
  * Flattens Zod issues into `{ 'guardian.email': 'message' }`, which is the
  * shape a form binds to. First message per path wins: a field shows one error,
  * not a stack of them.

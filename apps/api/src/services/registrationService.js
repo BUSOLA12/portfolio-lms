@@ -1,4 +1,4 @@
-// Registration.
+// Registration, by password (1.3) or by Google (1.18).
 //
 // Takes input that has already been validated by the shared schema and writes
 // the learner's user row.
@@ -18,6 +18,8 @@ import {
   verificationTtlDays,
 } from './invitationService.js';
 import { sendEmail } from './emailService.js';
+import { signInWithGoogle } from './googleSignInService.js';
+import { linkIdentity } from '../repositories/authIdentityRepository.js';
 import { guardianInvitation } from '../emails/templates/guardianInvitation.js';
 import { emailVerification } from '../emails/templates/emailVerification.js';
 
@@ -130,6 +132,75 @@ export async function registerLearner(input, { emailProvider } = {}) {
 }
 
 /**
+ * Finishes a Google sign-up (D25, step 1.18): the same registration, with
+ * three differences. No password, because Google signs this person in. The
+ * address is stamped verified now, because Google has just proven it — so no
+ * verification token is issued and no verification email is sent. And the
+ * Google account is linked in the same transaction as the account is created.
+ * The guardian branch is registration's own, stub, guardianship, invitation
+ * and email alike.
+ *
+ * `facts` are the verified Google facts from the signed sign-up cookie; `input`
+ * has been validated by `googleSignUpSchema`.
+ *
+ * Returns `{ outcome: 'signed_in', user, created: true }`, or, when the
+ * address or the Google account turned out to be taken by the time the form
+ * was sent, whatever 1.17's matching makes of it: a second submission of the
+ * same form signs in to the account the first created, and a never-verified
+ * account registered meanwhile under this address is taken over.
+ */
+export async function registerLearnerWithGoogle(
+  facts,
+  input,
+  { emailProvider, now = new Date() } = {},
+) {
+  if (!facts.emailVerified)
+    return { outcome: 'refused', reason: 'Google email not verified' };
+
+  let outcome;
+
+  try {
+    outcome = await prisma.$transaction(async (tx) => {
+      const learner = await tx.user.create({
+        data: {
+          email: facts.email.trim().toLowerCase(),
+          fullName: input.fullName,
+          phone: input.phone ?? null,
+          status: 'enabled',
+          emailVerifiedAt: now,
+        },
+        select: { ...LEARNER_FIELDS, isAdmin: true },
+      });
+
+      await linkIdentity(
+        { userId: learner.id, provider: 'google', subject: facts.subject },
+        tx,
+      );
+
+      if (input.relationship !== 'guardian') {
+        return { user: learner, verification: null, guardian: null, invitation: null };
+      }
+
+      const { guardian, invitation } = await linkGuardianToLearner(
+        tx,
+        learner,
+        input.guardian,
+      );
+      return { user: learner, verification: null, guardian, invitation };
+    });
+  } catch (error) {
+    if (error.code !== UNIQUE_VIOLATION) throw error;
+    // Taken since the sign-up cookie was issued. Nothing was written; let the
+    // matching rules decide, exactly as if this were a fresh Google sign-in.
+    return signInWithGoogle(facts, { now });
+  }
+
+  await deliverRegistrationEmails(outcome, emailProvider);
+
+  return { outcome: 'signed_in', user: outcome.user, created: true };
+}
+
+/**
  * Posts the two registration emails.
  *
  * Failures are logged, not thrown: the account exists and the response is
@@ -141,18 +212,22 @@ export async function registerLearner(input, { emailProvider } = {}) {
 async function deliverRegistrationEmails(outcome, provider) {
   const { user, verification, guardian, invitation } = outcome;
 
-  await post(() =>
-    sendEmail({
-      user,
-      type: EMAIL_VERIFICATION,
-      template: emailVerification({
-        learnerName: user.fullName,
-        verifyUrl: verifyUrl(verification.token),
-        expiresInDays: verificationTtlDays(),
+  // No verification token means the address is already verified: a Google
+  // sign-up (1.18), where Google proved it.
+  if (verification !== null) {
+    await post(() =>
+      sendEmail({
+        user,
+        type: EMAIL_VERIFICATION,
+        template: emailVerification({
+          learnerName: user.fullName,
+          verifyUrl: verifyUrl(verification.token),
+          expiresInDays: verificationTtlDays(),
+        }),
+        provider,
       }),
-      provider,
-    }),
-  );
+    );
+  }
 
   // No invitation means the named guardian already had an account, so there is
   // nothing to claim — see step 1.4.

@@ -24,7 +24,9 @@ import {
   resendInvitation,
 } from '../controllers/authController.js';
 import {
+  completeGoogleSignUp,
   googleCallback,
+  pendingGoogleSignUp,
   startGoogleSignIn,
 } from '../controllers/googleAuthController.js';
 import { requireAuth } from '../middleware/requireAuth.js';
@@ -58,5 +60,10 @@ router.post('/password-reset/complete', claimLimiter, completeReset);
 // able to drive without limit.
 router.get('/google', claimLimiter, startGoogleSignIn);
 router.get('/google/callback', claimLimiter, googleCallback);
+
+// Finishing a Google sign-up (1.18). Reading it is cheap; completing it creates
+// an account and may send an invitation, so it carries registration's limit.
+router.get('/google/sign-up', pendingGoogleSignUp);
+router.post('/google/sign-up', registrationLimiter, completeGoogleSignUp);
 
 export default router;

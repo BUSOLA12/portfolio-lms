@@ -473,7 +473,7 @@ describe('Google sign-in exchange (step 1.16)', () => {
       assert.doesNotMatch(header, /; Domain=/);
     });
 
-    it('sends a verified new user to "unavailable" and writes no account (until 1.18)', async () => {
+    it('sends a verified new user to finish signing up, writing no account yet (1.18)', async () => {
       const flow = await startOverHttp();
       const email = `step-1-16-google+${randomUUID()}@example.invalid`;
       googleAnswers(() =>
@@ -486,10 +486,16 @@ describe('Google sign-in exchange (step 1.16)', () => {
       );
 
       assert.equal(response.status, 302);
-      assert.equal(
-        response.headers.get('location'),
-        `${WEB_ORIGIN}/login?google=unavailable`,
-      );
+      assert.equal(response.headers.get('location'), `${WEB_ORIGIN}/register/google`);
+      const signUp = response.headers
+        .getSetCookie()
+        .find((h) => h.startsWith('google_sign_up='));
+      assert.ok(signUp, 'a sign-up cookie was set');
+      assert.match(signUp, /; Max-Age=1800/);
+      assert.match(signUp, /; Path=\/auth\/google/);
+      assert.match(signUp, /; HttpOnly/);
+      assert.match(signUp, /; SameSite=Lax/);
+      assert.doesNotMatch(signUp, /; Domain=/);
       assert.equal(google.tokenRequests.length, 1, 'the code was traded');
       assert.match(flowCookieFrom(response).header, /Expires=Thu, 01 Jan 1970/);
       assert.equal(await prisma.user.count({ where: { email } }), 0);

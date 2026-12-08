@@ -94,47 +94,95 @@ function requireConfig() {
   return config;
 }
 
-// ---------- the signed flow cookie ----------
+// ---------- signed cookies ----------
+//
+// Two cookies carry state between requests, each sealed with an HMAC under its
+// own purpose label:
+//
+//   flow     the sign-in attempt's state, nonce and PKCE verifier (1.16)
+//   sign-up  a verified Google person with no account yet (1.18)
+//
+// The label is part of what is signed, so a cookie sealed for one purpose
+// never opens as the other. Both are also domain-separated from the
+// auth-session hashing that uses the same secret.
 
 const base64url = (buffer) => Buffer.from(buffer).toString('base64url');
 
-// Domain-separated from the auth-session hashing that uses the same secret, so
-// a value produced for one purpose can never be valid for the other.
-function signCookiePayload(payload, secret) {
+function signCookiePayload(purpose, payload, secret) {
   return createHmac('sha256', secret)
-    .update(`google-sign-in-cookie:${payload}`)
+    .update(`google-${purpose}-cookie:${payload}`)
     .digest('base64url');
 }
 
-function sealFlow(flow, secret) {
-  const payload = base64url(JSON.stringify(flow));
-  return `${payload}.${signCookiePayload(payload, secret)}`;
+function sealCookie(purpose, contents, secret) {
+  const payload = base64url(JSON.stringify(contents));
+  return `${payload}.${signCookiePayload(purpose, payload, secret)}`;
 }
 
 // Stops: a cookie whose contents the API did not write, such as an expiry
-// pushed into the future. The state comparison is what stops login CSRF; the
-// signature keeps everything else in the cookie honest.
-function openFlow(cookieValue, secret, nowSeconds) {
-  if (typeof cookieValue !== 'string') throw new GoogleSignInError('no flow cookie');
+// pushed into the future or, for sign-up, an email address swapped in. For the
+// flow cookie, the state comparison is what stops login CSRF; the signature
+// keeps everything else in it honest.
+function openCookie(purpose, cookieValue, secret, nowSeconds) {
+  if (typeof cookieValue !== 'string')
+    throw new GoogleSignInError(`no ${purpose} cookie`);
 
   const [payload, signature, extra] = cookieValue.split('.');
   if (!payload || !signature || extra !== undefined) {
-    throw new GoogleSignInError('malformed flow cookie');
+    throw new GoogleSignInError(`malformed ${purpose} cookie`);
   }
-  if (!safeEqual(signature, signCookiePayload(payload, secret))) {
-    throw new GoogleSignInError('flow cookie signature');
+  if (!safeEqual(signature, signCookiePayload(purpose, payload, secret))) {
+    throw new GoogleSignInError(`${purpose} cookie signature`);
   }
 
-  let flow;
+  let contents;
   try {
-    flow = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+    contents = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
   } catch (error) {
-    throw new GoogleSignInError('malformed flow cookie', { cause: error });
+    throw new GoogleSignInError(`malformed ${purpose} cookie`, { cause: error });
   }
 
   // The cookie's Max-Age is the browser's promise; this is ours.
-  if (!(flow.exp > nowSeconds)) throw new GoogleSignInError('flow expired');
-  return flow;
+  if (!(contents.exp > nowSeconds)) throw new GoogleSignInError(`${purpose} expired`);
+  return contents;
+}
+
+const openFlow = (cookieValue, secret, nowSeconds) =>
+  openCookie('flow', cookieValue, secret, nowSeconds);
+
+// ---------- the sign-up cookie (1.18) ----------
+
+export const SIGN_UP_COOKIE_NAME = 'google_sign_up';
+// Long enough to read and fill in the "Finish your account" form.
+export const SIGN_UP_TTL_SECONDS = 30 * 60;
+
+/**
+ * Seals a verified Google person who has no account yet, for the sign-up form
+ * to finish. This cookie decides which address the account is created under,
+ * which is why it is signed: unsigned, anyone could put an address they don't
+ * own into it.
+ */
+export function sealSignUp(facts, { now = Date.now() } = {}) {
+  const { cookieSecret } = requireConfig();
+  const exp = Math.floor(now / 1000) + SIGN_UP_TTL_SECONDS;
+  const { subject, email, emailVerified, name } = facts;
+  return sealCookie(
+    'sign-up',
+    { subject, email, emailVerified, name, exp },
+    cookieSecret,
+  );
+}
+
+/** The facts a sign-up cookie holds, or a GoogleSignInError. */
+export function openSignUp(cookieValue, { now = Date.now() } = {}) {
+  const { cookieSecret } = requireConfig();
+  const { subject, email, emailVerified, name } = openCookie(
+    'sign-up',
+    cookieValue,
+    cookieSecret,
+    Math.floor(now / 1000),
+  );
+  return { subject, email, emailVerified, name };
 }
 
 function safeEqual(a, b) {
@@ -173,7 +221,11 @@ export function beginGoogleSignIn({ now = Date.now() } = {}) {
   }).toString();
 
   const exp = Math.floor(now / 1000) + FLOW_TTL_SECONDS;
-  const cookieValue = sealFlow({ state, nonce, verifier, exp }, config.cookieSecret);
+  const cookieValue = sealCookie(
+    'flow',
+    { state, nonce, verifier, exp },
+    config.cookieSecret,
+  );
 
   return { url: url.toString(), cookieValue };
 }
