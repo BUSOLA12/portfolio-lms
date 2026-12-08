@@ -23,6 +23,8 @@ import {
   finishGoogleSignIn,
   forgetGoogleKeys,
 } from '../src/services/googleOAuthService.js';
+import { linkIdentity } from '../src/repositories/authIdentityRepository.js';
+import { authCookieName } from '../src/services/authSessionService.js';
 
 const CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
 const WEB_ORIGIN = process.env.WEB_ORIGIN;
@@ -471,7 +473,7 @@ describe('Google sign-in exchange (step 1.16)', () => {
       assert.doesNotMatch(header, /; Domain=/);
     });
 
-    it('verifies a genuine callback, clears the cookie, and touches no account (until 1.17)', async () => {
+    it('sends a verified new user to "unavailable" and writes no account (until 1.18)', async () => {
       const flow = await startOverHttp();
       const email = `step-1-16-google+${randomUUID()}@example.invalid`;
       googleAnswers(() =>
@@ -491,6 +493,46 @@ describe('Google sign-in exchange (step 1.16)', () => {
       assert.equal(google.tokenRequests.length, 1, 'the code was traded');
       assert.match(flowCookieFrom(response).header, /Expires=Thu, 01 Jan 1970/);
       assert.equal(await prisma.user.count({ where: { email } }), 0);
+    });
+
+    it('signs a linked user in with an ordinary auth session and lands on the dashboard (1.17)', async () => {
+      const user = await prisma.user.create({
+        data: {
+          email: `step-1-17-google-http+${randomUUID()}@example.invalid`,
+          fullName: 'Linked Over HTTP',
+          status: 'enabled',
+          emailVerifiedAt: new Date(),
+        },
+      });
+      try {
+        const subject = `test-sub-${randomUUID()}`;
+        await linkIdentity({ userId: user.id, provider: 'google', subject });
+        const flow = await startOverHttp();
+        googleAnswers(() =>
+          signIdToken(goodClaims(flow.nonce, { sub: subject, email: user.email }), {
+            key: genuineKey,
+          }),
+        );
+
+        const response = await get(
+          `/auth/google/callback?code=code-1&state=${flow.state}`,
+          flow.cookie,
+        );
+
+        assert.equal(response.status, 302);
+        assert.equal(response.headers.get('location'), `${WEB_ORIGIN}/dashboard`);
+        const authCookie = response.headers
+          .getSetCookie()
+          .find((header) => header.startsWith(`${authCookieName()}=`));
+        assert.ok(authCookie, 'the auth cookie was set');
+        assert.match(authCookie, /; HttpOnly/);
+        assert.equal(
+          await prisma.authSession.count({ where: { userId: user.id, revokedAt: null } }),
+          1,
+        );
+      } finally {
+        await prisma.user.delete({ where: { id: user.id } });
+      }
     });
 
     it('refuses a replayed callback, with or without the cookie', async () => {

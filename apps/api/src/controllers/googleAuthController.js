@@ -1,15 +1,19 @@
-// "Continue with Google" request handling (D25, step 1.16).
+// "Continue with Google" request handling (D25, steps 1.16 and 1.17).
 //
 // Both routes are browser navigations, not fetch calls, so neither answers in
-// JSON: every outcome is a redirect, back to Google or to the web app's login
-// page with a `google` query value the screens at 1.19 turn into a message.
+// JSON: every outcome is a redirect — back to Google, to the dashboard once
+// signed in, or to the web app's login page with a `google` query value the
+// screens at 1.19 turn into a message:
 //
 //   cancelled    the person pressed Cancel on Google's screen
-//   failed       a check failed, or Google could not be reached
-//   unavailable  Google sign-in is not configured, or (until 1.17) there is
-//                nothing yet to sign a verified person in with
+//   failed       a check failed, Google could not be reached, or the account
+//                matching at 1.17 refused (suspended, unverified Google email,
+//                another Google account already linked) — one word for all
+//   unavailable  Google sign-in is not configured, or (until 1.18) the person
+//                has no account here yet
 //
-// Which check failed is written to the server log and never into the URL.
+// Which check failed, or why a match was refused, is written to the server log
+// and never into the URL.
 
 import {
   FLOW_COOKIE_NAME,
@@ -20,14 +24,23 @@ import {
   finishGoogleSignIn,
   googleSignInConfigured,
 } from '../services/googleOAuthService.js';
-import { authCookieOptions } from '../services/authSessionService.js';
+import {
+  authCookieOptions,
+  issueAuthSession,
+  setAuthCookie,
+} from '../services/authSessionService.js';
+import { signInWithGoogle } from '../services/googleSignInService.js';
 
-// The web app's login page. WEB_ORIGIN may list several origins (1.12); the
-// first is the canonical one. Unset, the redirect stays on the API, where the
-// 404 is at least not misleading.
-function loginPage(outcome) {
+// A page of the web app. WEB_ORIGIN may list several origins (1.12); the first
+// is the canonical one. Unset, the redirect stays on the API, where the 404 is
+// at least not misleading.
+function webPage(path) {
   const origin = (process.env.WEB_ORIGIN ?? '').split(',')[0].trim().replace(/\/+$/, '');
-  return `${origin}/login?google=${outcome}`;
+  return `${origin}${path}`;
+}
+
+function loginPage(outcome) {
+  return webPage(`/login?google=${outcome}`);
 }
 
 // The flow cookie follows the auth cookie's Secure rule (D20), but not its
@@ -94,8 +107,9 @@ export async function googleCallback(req, res, next) {
     return;
   }
 
+  let facts;
   try {
-    await finishGoogleSignIn({ query: req.query, cookieValue });
+    facts = await finishGoogleSignIn({ query: req.query, cookieValue });
   } catch (error) {
     if (!(error instanceof GoogleSignInError)) {
       next(error);
@@ -106,8 +120,31 @@ export async function googleCallback(req, res, next) {
     return;
   }
 
-  // Step 1.16 stops here, by design. The person is a verified Google user, but
-  // matching them to an account is step 1.17, and until it exists there is
-  // nothing to sign them in to. No account has been read or written.
-  redirect(res, loginPage('unavailable'));
+  try {
+    const match = await signInWithGoogle(facts);
+
+    if (match.outcome === 'refused') {
+      console.warn(`Google sign-in refused: ${match.reason}`);
+      redirect(res, loginPage('failed'));
+      return;
+    }
+
+    // Someone with no account here. Finishing their sign-up is step 1.18;
+    // until it exists, nothing has been written and there is nothing to sign
+    // them in to.
+    if (match.outcome === 'new_user') {
+      redirect(res, loginPage('unavailable'));
+      return;
+    }
+
+    // Signed in exactly as password login signs in: an ordinary auth session
+    // and the same cookie, landing where the login screen sends people.
+    const { token, expiresAt } = await issueAuthSession(match.user, {
+      userAgent: req.get('user-agent') ?? null,
+    });
+    setAuthCookie(res, token, expiresAt);
+    redirect(res, webPage('/dashboard'));
+  } catch (error) {
+    next(error);
+  }
 }
