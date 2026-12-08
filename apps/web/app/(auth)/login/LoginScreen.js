@@ -3,6 +3,9 @@
 // Login. A wrong address and a wrong password get the same message — the API
 // answers both with one 401 (1.8), and this screen never guesses which.
 // After too many attempts the form locks until the limit's window has passed.
+//
+// "Continue with Google" sits above the form (D25). When Google sign-in comes
+// back here unfinished, the page passes the outcome in and it is said once.
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -22,12 +25,24 @@ import {
 import { Notice, NoticeNumber } from '../../../components/auth/Notice.js';
 import { PasswordInput } from '../../../components/auth/PasswordInput.js';
 import { fieldId, useFields } from '../../../components/auth/useFields.js';
+import { GoogleSignIn } from '../../../components/auth/GoogleSignIn.js';
 import { authApi, minutesUntilRetry } from '../../../lib/api.js';
 
 const FORM = 'login';
 const ORDER = ['email', 'password'];
 
-export function LoginScreen() {
+const GOOGLE_NOTICES = {
+  failed: {
+    tone: 'error',
+    text: 'We couldn’t sign you in with Google. Try again, or log in with your email and password.',
+  },
+  unavailable: {
+    tone: 'warning',
+    text: 'Google sign-in isn’t available right now. Log in with your email and password.',
+  },
+};
+
+export function LoginScreen({ inApp = null, googleOutcome = null }) {
   const router = useRouter();
   const queryClient = useQueryClient();
   const { values, value, onChange, errors, showErrors } = useFields(FORM, {
@@ -36,6 +51,7 @@ export function LoginScreen() {
   });
   const [notice, setNotice] = useState(null);
   const [lock, setLock] = useState(null);
+  const [googleNotice, setGoogleNotice] = useState(GOOGLE_NOTICES[googleOutcome] ?? null);
 
   // Unlock when the limit's window has passed, rather than leaving a disabled
   // button that only a reload would clear.
@@ -67,6 +83,7 @@ export function LoginScreen() {
   function submit() {
     const parsed = loginSchema.safeParse(values);
     setNotice(null);
+    setGoogleNotice(null);
 
     if (!parsed.success) {
       showErrors(fieldErrors(parsed.error), ORDER);
@@ -84,6 +101,8 @@ export function LoginScreen() {
         Log in to pick up where you left off.
       </AuthHero>
 
+      <GoogleSignIn inApp={inApp} />
+
       <AuthForm onSubmit={submit} aria-label="Log in">
         {lock ? (
           <Notice tone="warning" title="Too many attempts">
@@ -92,6 +111,8 @@ export function LoginScreen() {
           </Notice>
         ) : notice ? (
           <Notice tone="error">{notice}</Notice>
+        ) : googleNotice ? (
+          <Notice tone={googleNotice.tone}>{googleNotice.text}</Notice>
         ) : null}
 
         <Field id={fieldId(FORM, 'email')} label="Email" error={errors.email}>

@@ -2,7 +2,9 @@
 
 // Registration, with the guardian fields disclosed only when "I'm registering
 // with a guardian" is chosen. Validated in the browser by the same schema the
-// API validates with, then posted to POST /auth/register.
+// API validates with, then posted to POST /auth/register. "Continue with
+// Google" sits above it (D25); the API decides whether that signs someone in
+// or sends them to finish signing up.
 
 import { useState } from 'react';
 import Link from 'next/link';
@@ -24,8 +26,13 @@ import { Notice, NoticeNumber } from '../../../components/auth/Notice.js';
 import { PasswordInput } from '../../../components/auth/PasswordInput.js';
 import { RoleChoice } from '../../../components/auth/RoleChoice.js';
 import { fieldId, useFields } from '../../../components/auth/useFields.js';
+import {
+  EMPTY_GUARDIAN,
+  GUARDIAN_ORDER,
+  GuardianFields,
+} from '../../../components/auth/GuardianFields.js';
+import { GoogleSignIn } from '../../../components/auth/GoogleSignIn.js';
 import { authApi, minutesUntilRetry } from '../../../lib/api.js';
-import styles from './register.module.css';
 
 const FORM = 'register';
 
@@ -35,20 +42,11 @@ const EMPTY = {
   email: '',
   phone: '',
   password: '',
-  guardian: { fullName: '', email: '', phone: '', relationship: '' },
+  guardian: EMPTY_GUARDIAN,
 };
 
 // The order fields appear on screen, so focus lands on the first failure.
-const ORDER = [
-  'fullName',
-  'email',
-  'phone',
-  'password',
-  'guardian.fullName',
-  'guardian.email',
-  'guardian.phone',
-  'guardian.relationship',
-];
+const ORDER = ['fullName', 'email', 'phone', 'password', ...GUARDIAN_ORDER];
 
 // Optional fields left blank are omitted rather than sent empty: the schema
 // reads an empty phone as a phone that is too short.
@@ -64,7 +62,7 @@ function toPayload(values) {
   return payload;
 }
 
-export function RegisterScreen() {
+export function RegisterScreen({ inApp = null }) {
   const form = useFields(FORM, EMPTY);
   const { values, value, onChange, errors, showErrors } = form;
   const [emailTaken, setEmailTaken] = useState(false);
@@ -138,6 +136,8 @@ export function RegisterScreen() {
         Join a cohort and start building real projects.
       </AuthHero>
 
+      <GoogleSignIn inApp={inApp} />
+
       <AuthForm onSubmit={submit} aria-label="Create your account">
         {notice ? (
           <Notice
@@ -210,57 +210,7 @@ export function RegisterScreen() {
           onChange={(relationship) => form.setValues((v) => ({ ...v, relationship }))}
         />
 
-        {/* Rendered only when chosen, not hidden: hidden fields would still be
-            reachable by keyboard and read out by a screen reader. */}
-        {guardian ? (
-          <section className={styles.guardian} aria-labelledby="guardian-heading">
-            <div className={styles['guardian-intro']}>
-              <h2 id="guardian-heading" className={styles['guardian-title']}>
-                Guardian details
-              </h2>
-              <p className={styles['guardian-text']}>
-                We’ll email them an invite so they can follow your progress and pay for
-                the cohort.
-              </p>
-            </div>
-            <FieldPair>
-              {field('guardian.fullName', 'Guardian full name', (p) => (
-                <Input {...p} autoComplete="off" placeholder="Ngozi Okafor" />
-              ))}
-              {field('guardian.email', 'Guardian email', (p) => (
-                <Input
-                  {...p}
-                  type="email"
-                  inputMode="email"
-                  autoComplete="off"
-                  placeholder="guardian@example.com"
-                />
-              ))}
-            </FieldPair>
-            <FieldPair>
-              {field('guardian.phone', 'Guardian phone', (p) => (
-                <Input
-                  {...p}
-                  type="tel"
-                  autoComplete="off"
-                  placeholder="+234 803 555 0192"
-                />
-              ))}
-              {field(
-                'guardian.relationship',
-                'Relationship to learner',
-                (p) => (
-                  <Input
-                    {...p}
-                    autoComplete="off"
-                    placeholder="Mother, uncle, sponsor…"
-                  />
-                ),
-                { optional: true },
-              )}
-            </FieldPair>
-          </section>
-        ) : null}
+        {guardian ? <GuardianFields form={FORM} fields={form} /> : null}
 
         <Button type="submit" block loading={mutation.isPending}>
           {mutation.isPending ? (

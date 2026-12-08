@@ -6,6 +6,11 @@
 // The copy names no one. The page holds only a token, and no endpoint says
 // whose invitation it is — deliberately, since that would hand the learner's
 // name to anyone holding the link.
+//
+// "Continue with Google" is the other way to claim (D25): signing in with the
+// Google account for the invited address activates the stub (1.17). The hint
+// under the button exists because a different Google account would not match
+// the invitation and would be offered a learner sign-up instead.
 
 import { useState } from 'react';
 import Link from 'next/link';
@@ -19,12 +24,13 @@ import {
   QuietLink,
 } from '../../../components/auth/AuthShell.js';
 import { EmailRequestForm } from '../../../components/auth/EmailRequestForm.js';
+import { GoogleSignIn } from '../../../components/auth/GoogleSignIn.js';
 import { NewPasswordForm } from '../../../components/auth/NewPasswordForm.js';
 import { authApi } from '../../../lib/api.js';
 
 const toLogin = { text: 'Already have an account?', href: '/login', label: 'Log in' };
 
-export function ClaimScreen({ token }) {
+export function ClaimScreen({ token, inApp = null }) {
   const [view, setView] = useState(token ? 'form' : 'expired');
   const [locked, setLocked] = useState(false);
 
@@ -84,6 +90,10 @@ export function ClaimScreen({ token }) {
       <AuthHero art="guardian" title="You’ve been added as a guardian">
         Set a password to get started.
       </AuthHero>
+      <GoogleSignIn
+        inApp={inApp}
+        hint="Use the Google account for the email address this invitation was sent to."
+      />
       <NewPasswordForm
         form="claim"
         token={token}

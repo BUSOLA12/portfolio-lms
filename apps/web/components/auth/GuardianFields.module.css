@@ -1,4 +1,5 @@
-/* The guardian section, revealed when "registering with a guardian" is chosen. */
+/* The guardian section, revealed when "registering with a guardian" is chosen.
+   Shared by registration and the "Finish your account" screen (GuardianFields). */
 
 .guardian {
   display: flex;

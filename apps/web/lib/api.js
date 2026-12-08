@@ -73,7 +73,18 @@ export const authApi = {
   requestPasswordReset: post('/auth/password-reset'),
   completePasswordReset: post('/auth/password-reset/complete'),
   me: () => apiRequest('/auth/me'),
+  // Google sign-up in progress (1.18): the address and Google's name, then the
+  // "Finish your account" form.
+  pendingGoogleSignUp: () => apiRequest('/auth/google/sign-up'),
+  completeGoogleSignUp: post('/auth/google/sign-up'),
 };
+
+/**
+ * Where "Continue with Google" goes. A page navigation, not a fetch: the API
+ * redirects to Google and Google redirects back to the API (1.16), so the
+ * browser itself has to travel.
+ */
+export const googleSignInUrl = `${API_URL}/auth/google`;
 
 /** Whole minutes left on a rate limit, never fewer than one. */
 export function minutesUntilRetry(error) {
