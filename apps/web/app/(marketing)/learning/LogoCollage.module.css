@@ -1,0 +1,105 @@
+/* The logo collage in the Greenate Learning hero (step 1.14). One square-ish
+   frame; every shape is placed in percentages of it, so it scales from a
+   phone to the desktop column without changing. */
+
+.collage {
+  position: relative;
+  width: 100%;
+  max-width: 30rem;
+  aspect-ratio: 480 / 490;
+}
+
+.halo {
+  position: absolute;
+  inset: -6%;
+  border-radius: 50%;
+  background: var(--halo-bg);
+}
+
+.cap {
+  position: absolute;
+  top: 2.04%;
+  left: 12.5%;
+  width: 75%;
+  height: 22.45%;
+  background: var(--brand-ink);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.photo {
+  position: absolute;
+  overflow: hidden;
+  background: var(--illo-layer-mid);
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+/* The photo inside the G. */
+.g {
+  top: 35.71%;
+  left: 32.29%;
+  width: 35.42%;
+  height: 34.69%;
+  border-radius: 50%;
+}
+
+.g img {
+  object-position: 50% 30%;
+}
+
+/* The two pages of the book, tilted towards each other. */
+.page-left,
+.page-right {
+  top: 77.55%;
+  width: 41.67%;
+  height: 18.37%;
+  border-radius: var(--surface-radius-sm);
+}
+
+.page-left {
+  left: 6.25%;
+  transform: rotate(9deg);
+}
+
+.page-left img {
+  object-position: 50% 25%;
+}
+
+.page-right {
+  left: 52.08%;
+  transform: rotate(-9deg);
+}
+
+.page-right img {
+  object-position: 50% 35%;
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.tassel {
+  fill: none;
+  stroke: var(--brand-ink);
+  stroke-linecap: round;
+  stroke-width: 6;
+}
+
+.tassel-end {
+  fill: var(--brand-ink);
+}
+
+.stroke {
+  fill: none;
+  stroke: var(--brand-green);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 34;
+}

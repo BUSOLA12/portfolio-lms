@@ -1,5 +1,5 @@
 /* ============================================================
-   Design tokens — v1.6
+   Design tokens — v1.7
    Portfolio + LMS. Deep green + ochre. Single source of truth.
    Layer 1 = primitives (raw values, never used directly in UI)
    Layer 2 = semantic (what the UI actually references)
@@ -8,6 +8,12 @@
    shared component layer — Button, Input, Card, Badge, Rail —
    is called ELEMENTS, so the two never collide in conversation
    or in a folder name.
+
+   v1.7 — the deep band: --band-bg, --band-surface, --band-border,
+   --band-text, --band-text-soft, --band-label and --band-mark, for a
+   dark section inside a light page (the course list on the Greenate
+   Learning home, step 1.14). --bg-inverse can't serve: it turns white
+   in the dark theme. All alias existing primitives; no new colour.
 
    v1.6 — --brand-ink and --brand-green colour the Greenate Learning
    mark (D24): the cap and left page in ink, the G and right page in
@@ -225,6 +231,15 @@
   --brand-ink:        var(--green-950);
   --brand-green:      var(--green-600);
 
+  /* Deep band — a dark section inside a light page (v1.7) */
+  --band-bg:          var(--green-900);
+  --band-surface:     var(--green-800);
+  --band-border:      var(--green-700);
+  --band-text:        var(--white);
+  --band-text-soft:   var(--green-100);
+  --band-label:       var(--green-300);
+  --band-mark:        var(--green-200);
+
   /* Shape and elevation — name the job, not the step.
      --radius-md is not the semantic name for "a card's corner", and a flatter,
      sharper rebrand changes radius and elevation while leaving the spacing
@@ -296,6 +311,13 @@
   --illo-speck:       #4F8064;
   --brand-ink:        #EDF3EE;
   --brand-green:      var(--green-400);
+  --band-bg:          var(--green-900);
+  --band-surface:     var(--green-800);
+  --band-border:      var(--green-700);
+  --band-text:        #EDF3EE;
+  --band-text-soft:   var(--green-200);
+  --band-label:       var(--green-300);
+  --band-mark:        var(--green-300);
 
   --action-primary-bg:       var(--green-500);
   --action-primary-bg-hover: var(--green-400);

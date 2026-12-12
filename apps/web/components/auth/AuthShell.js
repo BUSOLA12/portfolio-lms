@@ -44,7 +44,7 @@ function BackButton() {
 
 export function Wordmark() {
   return (
-    <Link href="/" className={styles.wordmark}>
+    <Link href="/learning" className={styles.wordmark}>
       <LearningMark size={30} />
       <span>
         Greenate <span className={styles['wordmark-learning']}>Learning</span>

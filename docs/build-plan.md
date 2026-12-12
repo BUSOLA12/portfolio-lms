@@ -771,12 +771,40 @@ rather than assumed; say if you want it folded into stage 1 instead.
 - **Declared in `.railway/railway.ts` with `preserve()`.** That file deletes anything it doesn't list on apply, so without the declaration the next `config apply` would have wiped both keys. `config plan` reports the configuration already up to date. `apps/api/.env.example` names both, without values.
 - **Open: the app is still in Testing.** Google won't publish until the Branding page has a home page and Privacy Policy and Terms links, so it waits for 1.14. Until then only the test users added under Audience can sign in with Google, which is enough for building and testing 1.15 to 1.19. After 1.14: fill in Branding (name, logo, links, the `greenatetech.com` authorised domain), publish, and request brand verification so the logo shows.
 
-### 1.14 Privacy Policy, Terms and a first Greenate Learning home
+### 1.14 Privacy Policy, Terms and a first Greenate Learning home — **DONE**
 
-- **Builds:** `/privacy` and `/terms`, rendering the approved text from `docs/legal/`; "Privacy · Terms" in the auth screens' footer; and a minimal Greenate Learning home at `/learning`, which says what Greenate Learning is and links to the privacy policy. Google's branding check needs that home; 9.2 later gives it its full design.
-- **Who:** you approve the legal text and write the home page copy; then the pages are built.
+- **Builds:** `/privacy` and `/terms`, rendering the approved text from `docs/legal/`; "Privacy · Terms" in the auth screens' footer; and a Greenate Learning home at `/learning`, which says what Greenate Learning is and links to the privacy policy. Google's branding check needs that home; 9.2 later gives it its full design.
+- **Who:** you approve the legal text and the home page's words and design; then the pages are built.
+- **Files:**
+  - **Legal pages:** `apps/web/app/(marketing)/privacy/page.js` and `terms/page.js`; `apps/web/components/legal/LegalDocument.js` (+ `.module.css`); `apps/web/lib/legalDocuments.js` (reads `docs/legal/` at build time); `apps/web/lib/legalMarkdown.js` (the renderer and the placeholder guard).
+  - **Shared:** `apps/web/components/marketing/LearningHeader.js` and `LearningFooter.js` (+ `.module.css`; `LegalLinks` lives in the footer file).
+  - **Home:** `apps/web/app/(marketing)/learning/` (`page.js`, `learning.module.css`, `LogoCollage.js` + `.module.css`, and four photos in `images/`).
+  - **Tokens:** `tokens.css` v1.7, in both copies, and `docs/tokens.json` 1.7.0.
+  - **Changed:** `apps/web/components/auth/AuthShell.js` (+ `.module.css`) and both texts in `docs/legal/`.
 - **Done when:** all three pages are live, the auth footers link to both legal pages, and no `[bracket]` placeholder reaches a build.
 - **Depends on:** your approved text. Nothing else.
+- **Verified:**
+  - `npm run lint` exits 0, `npm run format:check` is clean, and `next build` lists `/privacy`, `/terms` and `/learning` as static.
+  - **The guard really blocks a build.** With `[CURRENCY]` put into `terms.md`, `next build` exits 1 with "docs/legal/terms.md, line 51: unfilled placeholder "[CURRENCY]"". The text was then restored.
+  - **Legal pages, checked in Chromium at 390px: 20 of 20 checks pass.** Both pages load with their heading and the effective date, contain no bracket, and don't scroll sideways. The provider table scrolls inside its own box. The contact block keeps its line breaks, the email is a `mailto:` link, and the terms link to `/privacy`. "Privacy · Terms" sits on log in, register, claim, reset and "Finish your account", and the link navigates.
+  - **Home, checked at 390px and 1440px: 21 checks.** Every check of the page itself passes. The one early failure was the "How it works" photo on a phone, which loads lazily below the fold; scrolling to it loads it. All four photos load on desktop.
+    - The title is "Greenate Learning", and the only h1 is the approved heading.
+    - Every Register and "Create your account" link goes to `/register`. "See the courses" scrolls to the course list.
+    - The page has seven cards and four steps, and no price or year appears on it.
+    - The course band scrolls, but stands still and appears once with reduced motion; screen readers hear the list once.
+    - The auth wordmark now leads to `/learning`.
+  - **The header is fixed to one row from 360px.** It wrapped at first, so the phone header is now compact and the desktop header full size.
+- **Decided before the step, by you:**
+  - The words: hero, course lines, steps and closing panel.
+  - The design: made in Claude Design and approved, modelled on your reference within our design system.
+  - Brand greens until photos came. Then the four photos you generated.
+  - The cap stays solid ink, not a photo, because a diamond cut the students' heads off. The coding photo moved under "How it works".
+  - Two commits: the legal pages first, then the home page.
+- **Decided during the step — the legal pages render Markdown with our own small reader,** not a package. It reads only what the drafts use (headings, paragraphs, lists, bold, links, one table, and the backslash line break) and outputs text nodes, never raw HTML.
+- **Decided during the step — "Privacy · Terms" is on every auth screen,** not only the four named: the shell draws it, so verify and reset have it too.
+- **Decided during the step — the wordmark on the auth screens now leads to `/learning`.** It led to `/`, which is still the placeholder Greenate Tech page until 9.2.
+- **Decided during the step — new tokens, the deep band (v1.7).** The course list is a dark section on a light page, and `--bg-inverse` turns white in the dark theme, so seven names were added: `--band-bg`, `--band-surface`, `--band-border`, `--band-text`, `--band-text-soft`, `--band-label` and `--band-mark`. They point at existing greens, so no colour is new. `design-system.html` doesn't list them yet; it doesn't list v1.6's brand tokens either.
+- **Open:** the photos are AI-generated illustrations. Replace them with real ones when you have them, with consent from the people in them, and from a parent or guardian for anyone under 18.
 - **Decided before the step:**
   - The business is Greenate Tech, which is not registered yet. Its address is Bath Road, University of Ibadan, and its contact is `greenate.tech@gmail.com` for now.
   - The payment provider is Paystack for now.

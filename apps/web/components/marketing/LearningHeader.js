@@ -11,7 +11,7 @@ export function LearningHeader() {
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
-        <Link href="/" className={styles.wordmark}>
+        <Link href="/learning" className={styles.wordmark}>
           {/* Drawn at 40 so it keeps its full detail; CSS sets the size. */}
           <LearningMark size={40} className={styles.mark} />
           {/* The Greenate Learning lockup (D24), as on the auth screens. */}

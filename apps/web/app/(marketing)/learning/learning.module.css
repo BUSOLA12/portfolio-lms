@@ -1,0 +1,411 @@
+/* The Greenate Learning home (step 1.14). Mobile-first: every section is one
+   column on a phone and opens out from a tablet up. Semantic tokens only; the
+   deep band tokens (v1.7) colour the course list. One ochre element per
+   region: the eyebrow's diamond in the hero, the first course card in the
+   course list, the button in the closing panel. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ---- hero ---- */
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-9);
+  align-items: center;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-5) var(--space-10);
+}
+
+.hero-text {
+  display: flex;
+  flex: 1 1 26rem;
+  flex-direction: column;
+  gap: var(--space-5);
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.hero-art {
+  display: flex;
+  flex: 1 1 20rem;
+  justify-content: center;
+  min-width: 0;
+}
+
+.eyebrow {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--pill-radius);
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  font-size: var(--size-sm);
+  font-weight: var(--weight-semi);
+}
+
+/* The hero's one ochre element. */
+.eyebrow::before {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--bg-accent);
+  content: '';
+  transform: rotate(45deg);
+}
+
+.title {
+  max-width: 12ch;
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: var(--size-5xl);
+  font-weight: var(--weight-display);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+.lede {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--size-lg);
+  line-height: var(--leading-normal);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  align-items: center;
+  padding-top: var(--space-2);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-link);
+  font-weight: var(--weight-semi);
+  text-underline-offset: 0.3em;
+}
+
+/* ---- course band ---- */
+
+.band {
+  overflow: hidden;
+  padding: var(--space-5) 0;
+  background: var(--bg-brand);
+  color: var(--text-on-brand);
+}
+
+.band-track {
+  display: flex;
+  width: max-content;
+  animation: band-scroll 48s linear infinite;
+}
+
+.band-run {
+  display: flex;
+  gap: var(--space-6);
+  align-items: center;
+  margin: 0;
+  padding: 0 var(--space-6) 0 0;
+  list-style: none;
+}
+
+.band-item {
+  display: flex;
+  gap: var(--space-6);
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: var(--size-xl);
+  font-weight: var(--weight-semi);
+  white-space: nowrap;
+}
+
+.band-mark {
+  width: 10px;
+  height: 10px;
+  background: var(--band-mark);
+  transform: rotate(45deg);
+}
+
+/* Two identical runs side by side: moving one run's width brings the second
+   exactly where the first began. */
+@keyframes band-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Asked for less motion: the names stand still and wrap, shown once. */
+@media (prefers-reduced-motion: reduce) {
+  .band {
+    padding-inline: var(--space-5);
+  }
+
+  .band-track {
+    width: auto;
+    animation: none;
+  }
+
+  .band-run {
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-6);
+    justify-content: center;
+    padding: 0;
+  }
+
+  .band-run[aria-hidden] {
+    display: none;
+  }
+
+  .band-item:last-child .band-mark {
+    display: none;
+  }
+}
+
+/* ---- courses ---- */
+
+.courses {
+  background: var(--band-bg);
+  color: var(--band-text);
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+  gap: var(--space-5);
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--space-10) var(--space-5);
+}
+
+.courses-intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  justify-content: flex-end;
+  padding: var(--space-2) var(--space-1) var(--space-4);
+}
+
+.label {
+  color: var(--band-label);
+  font-size: var(--size-sm);
+  font-weight: var(--weight-semi);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--size-3xl);
+  font-weight: var(--weight-display);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 12.5rem;
+  padding: var(--space-6);
+  border: 1px solid var(--band-border);
+  border-radius: var(--surface-radius);
+  background: var(--band-surface);
+}
+
+.card-number {
+  color: var(--band-label);
+  font-family: var(--font-mono);
+  font-size: var(--size-sm);
+  font-weight: var(--weight-medium);
+}
+
+.card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--size-xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-snug);
+}
+
+.card-text {
+  margin: 0;
+  color: var(--band-text-soft);
+  line-height: var(--leading-normal);
+}
+
+/* The course list's one ochre element: the course that has a price. */
+.featured {
+  border-color: transparent;
+  background: var(--bg-accent);
+  color: var(--text-on-accent);
+}
+
+.featured .card-number,
+.featured .card-text {
+  color: var(--text-on-accent);
+}
+
+/* ---- how it works ---- */
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-10);
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--space-10) var(--space-5);
+}
+
+.steps-intro {
+  display: flex;
+  flex: 1 1 18.75rem;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+  color: var(--text-primary);
+}
+
+.steps-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--surface-radius);
+  background: var(--illo-layer-mid);
+}
+
+.steps-photo img {
+  object-fit: cover;
+  object-position: 40% 30%;
+}
+
+/* The rail: a knot per step, joined by a line to the next. */
+.rail {
+  display: flex;
+  flex: 2 1 28.75rem;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  gap: var(--space-5);
+  padding-bottom: var(--space-7);
+}
+
+.step:last-child {
+  padding-bottom: 0;
+}
+
+.step:not(:last-child)::before {
+  position: absolute;
+  top: 1.75rem;
+  bottom: 0;
+  left: calc(0.6875rem - 1.5px);
+  width: 3px;
+  background: var(--border-strong);
+  content: '';
+}
+
+.knot {
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin-top: var(--space-1);
+  border: 4px solid var(--bg-brand-soft);
+  border-radius: 50%;
+  background: var(--brand-green);
+}
+
+.step-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.step-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: var(--size-xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-snug);
+}
+
+.step-body {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--size-lg);
+  line-height: var(--leading-normal);
+}
+
+/* ---- closing call to action ---- */
+
+.cta {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--space-5) var(--space-10);
+}
+
+.cta-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6) var(--space-8);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-8) var(--space-6);
+  border-radius: var(--surface-radius-lg);
+  background: var(--bg-brand);
+  color: var(--text-on-brand);
+}
+
+.cta-text {
+  display: flex;
+  flex: 1 1 22rem;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.cta-body {
+  max-width: 48ch;
+  margin: 0;
+  color: var(--band-text-soft);
+  font-size: var(--size-lg);
+  line-height: var(--leading-normal);
+}
+
+/* ---- from a tablet up ---- */
+
+@media (width >= 40rem) {
+  .hero {
+    padding-top: var(--space-10);
+  }
+
+  .heading {
+    font-size: var(--size-4xl);
+  }
+
+  .courses-grid,
+  .steps {
+    padding-block: var(--space-11);
+  }
+
+  .cta-panel {
+    padding: var(--space-9);
+  }
+}
