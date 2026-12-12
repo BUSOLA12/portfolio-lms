@@ -1,0 +1,39 @@
+/* The footer for Greenate Learning's public pages, and the legal links it
+   shares with the auth screens (step 1.14). */
+
+.footer {
+  border-top: 1px solid var(--border-default);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-5);
+  color: var(--text-muted);
+  font-size: var(--size-sm);
+}
+
+.legal {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+  color: var(--text-muted);
+  font-size: var(--size-sm);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: var(--space-2);
+  color: var(--text-secondary);
+  text-underline-offset: 0.2em;
+}
+
+.link:hover {
+  color: var(--text-link);
+}

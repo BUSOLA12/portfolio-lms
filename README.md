@@ -1,8 +1,8 @@
-# Portfolio + LMS
+# Greenate Tech + Greenate Learning
 
-A portfolio website with an integrated LMS module. Two audiences — **clients**
-on the software services side and **learners** on the training side — kept as
-separate journeys throughout.
+The website of Greenate Tech, with its integrated LMS, Greenate Learning. Two
+audiences — **clients** on the software services side and **learners** on the
+training side — kept as separate journeys throughout.
 
 ## Authority
 

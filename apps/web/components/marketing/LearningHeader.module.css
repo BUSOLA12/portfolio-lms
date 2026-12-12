@@ -1,0 +1,103 @@
+/* The Greenate Learning header (step 1.14). Compact on a phone, so the mark,
+   the name and both actions share one row from a 360px screen; full size from
+   a tablet up. */
+
+.header {
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4);
+}
+
+.wordmark {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: var(--size-md);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-tight);
+  text-decoration: none;
+}
+
+.mark {
+  width: 32px;
+  height: 32px;
+}
+
+.wordmark-learning {
+  color: var(--brand-green);
+  font-weight: var(--weight-medium);
+}
+
+.nav {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.login,
+.register {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--size-sm);
+  font-weight: var(--weight-semi);
+  text-decoration: none;
+}
+
+.login {
+  padding-inline: var(--space-1);
+  color: var(--text-primary);
+}
+
+.login:hover {
+  color: var(--text-link);
+}
+
+/* The primary action, as a pill sized for a header rather than a form. */
+.register {
+  padding-inline: var(--space-3);
+  border-radius: var(--action-radius);
+  background: var(--action-primary-bg);
+  color: var(--action-primary-text);
+}
+
+.register:hover {
+  background: var(--action-primary-bg-hover);
+}
+
+@media (width >= 40rem) {
+  .inner {
+    padding-inline: var(--space-5);
+  }
+
+  .wordmark {
+    font-size: var(--size-lg);
+  }
+
+  .mark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .login {
+    padding-inline: var(--space-3);
+    font-size: var(--size-md);
+  }
+
+  .register {
+    min-height: var(--control-height);
+    padding-inline: var(--space-6);
+    font-size: var(--size-md);
+  }
+}

@@ -771,12 +771,19 @@ rather than assumed; say if you want it folded into stage 1 instead.
 - **Declared in `.railway/railway.ts` with `preserve()`.** That file deletes anything it doesn't list on apply, so without the declaration the next `config apply` would have wiped both keys. `config plan` reports the configuration already up to date. `apps/api/.env.example` names both, without values.
 - **Open: the app is still in Testing.** Google won't publish until the Branding page has a home page and Privacy Policy and Terms links, so it waits for 1.14. Until then only the test users added under Audience can sign in with Google, which is enough for building and testing 1.15 to 1.19. After 1.14: fill in Branding (name, logo, links, the `greenatetech.com` authorised domain), publish, and request brand verification so the logo shows.
 
-### 1.14 Privacy Policy and Terms pages
+### 1.14 Privacy Policy, Terms and a first Greenate Learning home
 
-- **Builds:** `/privacy` and `/terms`, rendering the approved text from `docs/legal/`.
-- **Who:** you edit and approve the drafts; then the pages are built.
-- **Done when:** both pages are live and linked from the auth screens' footer.
+- **Builds:** `/privacy` and `/terms`, rendering the approved text from `docs/legal/`; "Privacy · Terms" in the auth screens' footer; and a minimal Greenate Learning home at `/learning`, which says what Greenate Learning is and links to the privacy policy. Google's branding check needs that home; 9.2 later gives it its full design.
+- **Who:** you approve the legal text and write the home page copy; then the pages are built.
+- **Done when:** all three pages are live, the auth footers link to both legal pages, and no `[bracket]` placeholder reaches a build.
 - **Depends on:** your approved text. Nothing else.
+- **Decided before the step:**
+  - The business is Greenate Tech, which is not registered yet. Its address is Bath Road, University of Ibadan, and its contact is `greenate.tech@gmail.com` for now.
+  - The payment provider is Paystack for now.
+  - Learners must be at least 12. Under-18s register with a guardian.
+  - Only the founder can open the database and backups.
+  - The effective date is the go-live day.
+  - The text is a **provisional first version**. You'll review it as the company grows, and you asked to be reminded to.
 
 ### 1.15 Identity link schema — **DONE**
 
@@ -1252,13 +1259,19 @@ rather than assumed; say if you want it folded into stage 1 instead.
 - **Done when:** a marketing page's JavaScript payload contains nothing from `(app)` or `(admin)`, measured against a stated budget.
 - **Depends on:** 1.10.
 
-### 9.2 Portfolio pages
+### 9.2 Greenate Tech and Greenate Learning pages
 
-- **Builds:** home, about, services and case studies, statically rendered.
-- **Files:** `apps/web/app/(marketing)/page.js`, `about/page.js`, `services/page.js`, `work/[slug]/page.js`, `apps/web/content/`.
-- **Tables:** none. **Blocked on you supplying the copy and case study material.**
-- **Done when:** the site reads as a portfolio for the software services line, with clients and learners kept as separate journeys.
-- **Depends on:** 9.1.
+- **Builds:**
+  - the Greenate Tech home, introducing the company and its three lines of work: training, building for clients, and its own products;
+  - the **Meet our team** page and a profile page per member (name, photo, background, past work, past employers);
+  - the full design of the Greenate Learning home, which 1.14 starts minimal.
+
+  The training section leads to Greenate Learning. The company has no portfolio of its own yet, so the team pages stand in for one. All pages are statically rendered.
+
+- **Files:** `apps/web/app/(marketing)/page.js`, `team/page.js`, `team/[slug]/page.js`, `learning/page.js`, `apps/web/content/`.
+- **Tables:** none. **Blocked on you supplying the copy, each team member's details and photos.** The design is worked out with you, page by page.
+- **Done when:** the Greenate Tech home reads as the company's front door, with clients and learners kept as separate journeys; every team member has a profile; and the Greenate Learning home leads to registration.
+- **Depends on:** 9.1, 1.14.
 
 ### 9.3 Course catalogue
 

@@ -9,6 +9,7 @@ import { useRouter } from 'next/navigation';
 
 import { Badge } from '../elements/Badge/Badge.js';
 import { LearningMark } from '../brand/LearningMark.js';
+import { LegalLinks } from '../marketing/LearningFooter.js';
 import { HaloArt } from './HaloArt.js';
 import styles from './AuthShell.module.css';
 
@@ -98,6 +99,9 @@ export function AuthShell({
           </Link>
         </p>
       ) : null}
+
+      {/* On every auth screen: the policies anyone signing up agrees to. */}
+      <LegalLinks className={styles.legal} />
     </div>
   );
 }

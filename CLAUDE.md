@@ -1,11 +1,24 @@
 # Project constraints
 
-Portfolio website with an integrated LMS module, for a software engineer who also
-runs paid training cohorts. Two audiences: **clients** (software services) and
-**learners** (training). Never collapse them into one word or one journey.
+The website of **Greenate Tech**, a young software company, with an integrated
+LMS. The company does three things: **training** (paid cohorts), **building for
+clients** (websites, mobile apps, automation, AI systems) and **its own
+products**. Two audiences: **clients** (software services) and **learners**
+(training). Never collapse them into one word or one journey.
 
-Two brands follow the same split: **Greenate Tech** is the company and the
-marketing site; **Greenate Learning** is the LMS (D23, D24).
+Two brands follow the same split (D23, D24):
+
+- **Greenate Tech** is the company. Its home page introduces the company and
+  its three lines of work. The company has no portfolio of its own yet, so a
+  **Meet our team** page stands in: each member's name, photo, and a link to a
+  profile page covering their background, past work and past employers. The
+  training section leads to Greenate Learning.
+- **Greenate Learning** is the LMS and the training brand. Its home page is the
+  training's marketing page; its job is to get learners to register.
+
+Team details and page copy come from the owner, page by page. Ask; never invent
+them. The marketing design is meant to be exceptional: design it with the
+owner, don't rush it.
 
 Read this before writing code. The rules here are decisions, not suggestions —
 several exist because the obvious approach is wrong for this product.
@@ -173,7 +186,7 @@ The database value is **`enrolled`**, not `active`. Enrollment statuses are:
 Learners are predominantly on Android phones over metered mobile data.
 
 - Mobile-first layouts throughout.
-- Code-split marketing and app bundles. A visitor reading the portfolio must
+- Code-split marketing and app bundles. A visitor reading the marketing site must
   never download the dashboard.
 - Fonts are self-hosted, Latin-subset, `font-display: swap`. The unicode-range
   includes U+20A6 (₦).
@@ -227,7 +240,7 @@ Learners are predominantly on Android phones over metered mobile data.
 6. Assignments, submissions, grades, gradebook
 7. Guardian dashboard and shared payment access
 8. Scheduled jobs — dunning, expiry, session reminders
-9. Marketing site and course catalogue
+9. Marketing site — Greenate Tech home, team and profile pages, Greenate Learning home, course catalogue
 10. Client enquiry form and lead pipeline
 
 Payments precede content deliberately: it is where a wrong assumption surfaces,

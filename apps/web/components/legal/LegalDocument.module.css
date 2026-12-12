@@ -1,0 +1,102 @@
+/* The legal pages (step 1.14): long-form text set for reading on a phone.
+   Elements are styled by tag inside .document, because the words come from
+   docs/legal/ as plain Markdown and carry no classes of their own. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-5) var(--space-10);
+}
+
+.document {
+  max-width: var(--measure);
+  color: var(--text-secondary);
+  font-size: var(--size-md);
+  line-height: var(--leading-relaxed);
+}
+
+.document h1 {
+  margin: 0 0 var(--space-3);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: var(--size-4xl);
+  font-weight: var(--weight-display);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+.document h2 {
+  margin: var(--space-8) 0 var(--space-3);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: var(--size-xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-snug);
+}
+
+.document p,
+.document ul {
+  margin: 0 0 var(--space-4);
+}
+
+.document ul {
+  padding-left: var(--space-5);
+}
+
+.document li + li {
+  margin-top: var(--space-2);
+}
+
+.document strong {
+  color: var(--text-primary);
+  font-weight: var(--weight-semi);
+}
+
+.document a {
+  color: var(--text-link);
+  font-weight: var(--weight-semi);
+  text-underline-offset: 0.2em;
+}
+
+/* The one table scrolls inside its own box on a narrow phone rather than
+   widening the page. */
+.table {
+  overflow-x: auto;
+  margin: 0 0 var(--space-5);
+  border: 1px solid var(--border-default);
+  border-radius: var(--surface-radius-sm);
+  background: var(--bg-surface);
+}
+
+.table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--size-sm);
+  line-height: var(--leading-normal);
+}
+
+.table th,
+.table td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  color: var(--text-primary);
+  font-weight: var(--weight-semi);
+  background: var(--bg-sunken);
+}
+
+.table tr:last-child td {
+  border-bottom: 0;
+}

@@ -1,39 +1,39 @@
 <!--
-DRAFT for your review. Not legal advice; have a lawyer read it before you rely on it.
-Fill in every [SQUARE BRACKET] item. Each describes something only you can decide or know.
+FIRST VERSION, provisional. Not legal advice; have a lawyer read it before you rely on it.
+The owner approved publishing this as a starting point, to be reviewed as the company grows.
+The effective date is the day the page went live.
 Prices and dates are deliberately not written here: each course page and payment page
 shows them, so these terms don't need changing each time a cohort is priced.
-Once approved, step 1.14 publishes this text at /terms.
+Step 1.14 publishes this text at /terms.
 -->
 
 # Terms of Use
 
-**Effective date:** [DATE]
+**Effective date:** 12 December 2026
 
-These terms are the agreement between you and [LEGAL NAME OF THE BUSINESS]
-("we", "us") for using Greenate Learning, our online learning platform. By
-creating an account or enrolling in a course, you agree to them. Please read
-them, and read our [Privacy Policy](/privacy), which explains how we handle your
-information.
+These terms are the agreement between you and Greenate Tech ("we", "us") for
+using Greenate Learning, our online learning platform. By creating an account or
+enrolling in a course, you agree to them. Please read them, and read our
+[Privacy Policy](/privacy), which explains how we handle your information.
 
 ## Your account
 
 - Give your real name and an email address you can receive mail at.
 - Keep your password to yourself. You're responsible for what happens under your
-  account, so tell us straight away at [CONTACT EMAIL] if you think someone else
-  has used it.
+  account, so tell us straight away at [greenate.tech@gmail.com](mailto:greenate.tech@gmail.com) if you think
+  someone else has used it.
 - One account per person. Don't share your account or sign in as someone else.
 - If you sign in with Google, your Google account's security protects your
   Greenate Learning account too.
 
 ## Learners and guardians
 
+You must be at least 12 years old to register. If you're under 18, you must
+register with a parent or guardian, who agrees to these terms on your behalf.
+
 A learner can register with a guardian. The guardian receives an invitation and,
 once they accept it, can see the learner's progress and payments and can pay on
 their behalf.
-
-[DECIDE: the minimum age to register, and whether learners under 18 must
-register with a guardian. See the note in your chat summary.]
 
 ## Courses and cohorts
 
@@ -55,21 +55,24 @@ recordings of the classes already held.
   access is suspended until you pay. Paying restores it.
 - A guardian or anyone else can pay for a learner. The learner's access is the
   same whoever pays.
-- Payments are processed by [PAYSTACK OR FLUTTERWAVE, WHEN CHOSEN]. All prices
-  are in Nigerian naira.
+- Payments are processed by Paystack. All prices are in Nigerian naira.
 
 ## Refunds
 
-[DECIDE: your refund policy. For example, whether a learner can get a refund
-before the cohort starts, within the first week, or not at all, and how they ask
-for one.]
+Payments aren't refundable, except when the problem is on our side. If we cancel
+a cohort, can't hold the classes we promised, or a fault on our side stops you
+from taking the course, we'll refund what you paid for the part we didn't
+deliver, or move you to a later cohort if you'd rather.
+
+To ask for a refund, email [greenate.tech@gmail.com](mailto:greenate.tech@gmail.com) and tell us what happened.
+We'll reply within 14 days, and refunds go back the way you paid.
 
 ## Moving to a later cohort
 
 If you can't continue, you can ask to move to a later cohort of the same course
-(called a deferral). What you've already paid carries over. [DECIDE: any limit,
-such as how many times or by when you can defer, and what happens if the later
-cohort costs more or less.]
+(called a deferral). What you've already paid carries over. You can defer once
+per course, by emailing us before your cohort's final class. You keep the price
+you agreed when you enrolled, even if the later cohort's price is different.
 
 ## Completing a course
 
@@ -99,7 +102,7 @@ In live classes, in the platform and in the cohort's WhatsApp group:
 - don't try to break, overload or get around the security of the platform.
 
 We may suspend or close the account of anyone who breaks these rules. If we do,
-[DECIDE: whether any payment is refunded in that case].
+no payment is refunded.
 
 ## The WhatsApp group
 
@@ -108,23 +111,24 @@ us. WhatsApp's own terms apply there.
 
 ## Availability
 
-We work to keep Greenate Learning running, but it may sometimes be unavailable,
-for example during maintenance or an outage at one of our providers. [DECIDE:
-what happens when a live class can't go ahead, for example whether it's
-rescheduled.]
+We work to keep Greenate Learning running, but we can't promise it will always
+be available: it may be down during maintenance or an outage at one of our
+providers. If a live class can't go ahead, we'll reschedule it and tell you the
+new time.
 
 ## Our liability
 
 We teach in good faith and do our best to make each course useful, but we can't
-promise a particular result, such as a job. [DECIDE WITH A LAWYER: the limit of
-your liability, commonly no more than what the learner paid for the course in
-question.]
+promise a particular result, such as a job. As far as the law allows, our total
+liability to you is limited to what you paid for the course in question. Nothing
+in these terms takes away a right the law doesn't allow us to limit.
 
 ## Closing your account
 
-You can ask us to close your account at any time by emailing [CONTACT EMAIL].
-Closing it ends your access to any course you're enrolled in. [DECIDE: whether
-any payment is refunded in that case, consistent with the refund policy above.]
+You can ask us to close your account at any time by emailing
+[greenate.tech@gmail.com](mailto:greenate.tech@gmail.com). Closing it ends your access to any course you're
+enrolled in. Payments aren't refunded when you close your account, except under
+the refund policy above.
 
 ## Changes to these terms
 
@@ -134,12 +138,11 @@ agree.
 
 ## The law that applies
 
-These terms are governed by the laws of [DECIDE: e.g. the Federal Republic of
-Nigeria], and any dispute will be settled in the courts of [DECIDE: e.g. Lagos
-State].
+These terms are governed by the laws of the Federal Republic of Nigeria, and any
+dispute will be settled in the courts of Oyo State.
 
 ## Contact
 
-[LEGAL NAME OF THE BUSINESS]
-[POSTAL ADDRESS]
-[CONTACT EMAIL]
+Greenate Tech\
+Bath Road, University of Ibadan, Ibadan, Oyo State, Nigeria\
+[greenate.tech@gmail.com](mailto:greenate.tech@gmail.com)

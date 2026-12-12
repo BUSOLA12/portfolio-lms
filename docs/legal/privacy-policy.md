@@ -1,20 +1,20 @@
 <!--
-DRAFT for your review. Not legal advice; have a lawyer read it before you rely on it.
-Fill in every [SQUARE BRACKET] item. Each describes something only you can decide or know.
-Once approved, step 1.14 publishes this text at /privacy.
+FIRST VERSION, provisional. Not legal advice; have a lawyer read it before you rely on it.
+The owner approved publishing this as a starting point, to be reviewed as the company grows.
+The effective date is the day the page went live.
+Step 1.14 publishes this text at /privacy.
 -->
 
 # Privacy Policy
 
-**Effective date:** [DATE]
+**Effective date:** 12 December 2026
 
 This policy explains what personal information Greenate Learning collects, why
 we collect it, who we share it with, and the choices you have. Greenate Learning
-is the online learning platform run by [LEGAL NAME OF THE BUSINESS, e.g.
-"Greenate Tech", and its CAC registration number if it has one] ("we", "us").
+is the online learning platform run by Greenate Tech ("we", "us").
 
 If you have a question about this policy or your information, email us at
-[CONTACT EMAIL].
+[greenate.tech@gmail.com](mailto:greenate.tech@gmail.com).
 
 ## What we collect
 
@@ -44,9 +44,9 @@ contacts, files, calendar or anything else in your Google account.
 - Your internet (IP) address, briefly, to stop people from guessing passwords
   or sending too many requests.
 - The emails we send you, so we don't send the same one twice.
-- [ONCE PAYMENTS, CLASSES AND ASSIGNMENTS ARE BUILT, EXTEND THIS LIST: your
-  enrollments, payments and payment schedule, attendance, the recordings you
-  watch and how far, assignments you submit, and your grades.]
+- Once you enroll in a cohort: your enrollments, your payments and payment
+  schedule, your attendance, which class recordings you watch, the assignments
+  you submit, and your grades.
 
 We do not use advertising or tracking cookies, and we don't run analytics
 software that follows you around the web.
@@ -72,31 +72,33 @@ We don't sell your personal information, and we don't use it for advertising.
 
 ## Learners under 18
 
-[DECIDE: the youngest age a learner can be, and how a parent or guardian gives
-consent for a learner under 18. The Nigeria Data Protection Act 2023 requires a
-parent's or guardian's consent before processing a child's personal data. Today
-a learner can register themselves and name a guardian, and the guardian is
-invited afterwards, so their consent isn't collected first. See the note in your
-chat summary.]
+Learners must be at least 12 years old. If you're under 18, you must register
+with a parent or guardian: choose "I'm registering with a guardian" and give
+their details. We email your guardian an invitation straight away, and they can
+then see your progress and payments.
+
+A parent or guardian who doesn't consent to a learner's account can tell us at
+[greenate.tech@gmail.com](mailto:greenate.tech@gmail.com). We'll then close the account and delete its
+information, except anything the law requires us to keep. If we learn that a
+learner under 12 has registered, we'll close the account in the same way.
 
 ## Who we share it with
 
 We share information only with the companies that help us run Greenate Learning,
 and only what each one needs:
 
-| Company                                | What they do for us                        |
-| -------------------------------------- | ------------------------------------------ |
-| Railway                                | Hosts our servers and database             |
-| Resend                                 | Sends our emails                           |
-| GitHub                                 | Stores encrypted backups of our database   |
-| Google                                 | Lets you sign in with your Google account  |
-| YouTube (Google)                       | Plays class recordings inside the platform |
-| [PAYSTACK OR FLUTTERWAVE, WHEN CHOSEN] | Processes your payments                    |
-| Cloudflare                             | Points our web address at our servers      |
+| Company          | What they do for us                        |
+| ---------------- | ------------------------------------------ |
+| Railway          | Hosts our servers and database             |
+| Resend           | Sends our emails                           |
+| GitHub           | Stores encrypted backups of our database   |
+| Google           | Lets you sign in with your Google account  |
+| YouTube (Google) | Plays class recordings inside the platform |
+| Paystack         | Processes your payments                    |
+| Cloudflare       | Points our web address at our servers      |
 
-**Payments:** your card or bank details go straight to the payment company. We
-never see or store them. We receive only a record that a payment succeeded and
-its amount.
+**Payments:** your card or bank details go straight to Paystack. We never see or
+store them. We receive only a record that a payment succeeded and its amount.
 
 **Questions on WhatsApp:** each cohort has a WhatsApp group for questions. If you
 join it, WhatsApp's own privacy policy applies to what you share there, and
@@ -117,23 +119,24 @@ contractual commitments to protect it to the standard Nigerian law requires.
 
 ## How long we keep it
 
-- **Your account** stays for as long as you have one. [DECIDE: how long after
-  closing an account, or after a long period of inactivity, the account and its
-  information are deleted.]
+- **Your account** stays for as long as you have one. If you close it, we delete
+  your account and its information within 30 days, except what the law requires
+  us to keep.
 - **Sign-ins** expire after 30 days.
 - **Links in our emails** (verification, invitation and password reset) stop
   working after their stated time, at most 7 days.
 - **Database backups** are encrypted and kept for 90 days, then deleted
-  automatically.
-- **Payment records** are kept for [DECIDE: e.g. six years], because tax and
-  accounting law requires them, even after an account is closed.
+  automatically. Information you've asked us to delete leaves our backups when
+  they expire.
+- **Payment records** are kept for six years after the payment, because Nigerian
+  tax and company law requires them, even after an account is closed.
 
 ## How we protect it
 
 All traffic to Greenate Learning is encrypted (HTTPS). Passwords are stored only
 as hashes. Sign-in cookies can't be read by scripts on the page. Backups are
-encrypted before they're stored. Only [WHO: e.g. "the founder"] has access to
-the database.
+encrypted before they're stored. Only the founder has access to the database and
+its backups.
 
 No system is perfectly secure. If a breach affects your information, we will
 tell you and the Nigeria Data Protection Commission as the law requires.
@@ -141,7 +144,9 @@ tell you and the Nigeria Data Protection Commission as the law requires.
 ## Cookies
 
 We use one cookie, which keeps you signed in. It's required for the platform to
-work. We don't use advertising, analytics or tracking cookies.
+work. While you sign in with Google, we also set a short-lived cookie that keeps
+the sign-in secure; it's removed once you're signed in. We don't use
+advertising, analytics or tracking cookies.
 
 ## Your rights
 
@@ -154,7 +159,7 @@ You can ask us to:
 - stop or limit how we use it;
 - send your information to you or to another service in a common format.
 
-Email [CONTACT EMAIL] and we'll reply within [DECIDE: e.g. 30 days].
+Email [greenate.tech@gmail.com](mailto:greenate.tech@gmail.com) and we'll reply within 30 days.
 
 If you're not happy with how we handle your information, you can complain to the
 Nigeria Data Protection Commission (ndpc.gov.ng).
@@ -166,6 +171,6 @@ change takes effect. The date at the top shows when it last changed.
 
 ## Contact
 
-[LEGAL NAME OF THE BUSINESS]
-[POSTAL ADDRESS]
-[CONTACT EMAIL]
+Greenate Tech\
+Bath Road, University of Ibadan, Ibadan, Oyo State, Nigeria\
+[greenate.tech@gmail.com](mailto:greenate.tech@gmail.com)

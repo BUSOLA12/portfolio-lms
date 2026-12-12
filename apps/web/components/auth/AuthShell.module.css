@@ -110,6 +110,17 @@
   font-size: var(--size-sm);
 }
 
+/* "Privacy · Terms", last on every auth screen (step 1.14). Tucked under the
+   footer line, so the two read as one quiet block. */
+.legal {
+  justify-content: center;
+  padding: 0 var(--space-5) var(--space-3);
+}
+
+.footer:has(+ .legal) {
+  padding-bottom: 0;
+}
+
 /* ---- hero ---- */
 
 .hero {
