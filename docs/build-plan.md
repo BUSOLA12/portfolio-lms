@@ -761,7 +761,7 @@ rather than assumed; say if you want it folded into stage 1 instead.
 - **Decided during the step — the token travels in a POST body, not the query string.** A `GET /auth/verify?token=…` would put a live credential in the API's access log and in any proxy between the two. The landing page 1.11 builds reads the token from its own URL and posts it, which keeps it out of the server logs on this side.
 - **Open: `WEB_ORIGIN` must be set in Railway.** The same shape as 1.9's `TRUST_PROXY` note and with the opposite failure: unset, the boundary defaults closed and every screen 1.11 builds is refused. It is in `.env.example`; Railway variables are set separately, and `production` still holds none.
 
-### 1.13 Google Cloud setup — **DONE, except publishing**
+### 1.13 Google Cloud setup — **DONE**
 
 - **Builds:** nothing in the repository. A Google Cloud project with an OAuth consent screen for Greenate Learning and a web OAuth client.
 - **Who:** you, guided step by step. The client ID and secret go straight into Railway's `api` variables as `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, never into chat or a commit.
@@ -769,7 +769,12 @@ rather than assumed; say if you want it folded into stage 1 instead.
 - **Depends on:** nothing. Runs alongside 1.15 to 1.18. Publishing the consent screen with the name and logo needs 1.14 live.
 - **Verified:** both variables are set on Railway's `api` service, with the expected shapes (a client ID ending `.apps.googleusercontent.com`, a secret starting `GOCSPX-`, no stray whitespace), and the redeploy succeeded. The same two are in the local `apps/api/.env`. Checked without printing either value. Scopes are `openid`, `userinfo.email` and `userinfo.profile` only.
 - **Declared in `.railway/railway.ts` with `preserve()`.** That file deletes anything it doesn't list on apply, so without the declaration the next `config apply` would have wiped both keys. `config plan` reports the configuration already up to date. `apps/api/.env.example` names both, without values.
-- **Open: the app is still in Testing.** Google won't publish until the Branding page has a home page and Privacy Policy and Terms links, so it waits for 1.14. Until then only the test users added under Audience can sign in with Google, which is enough for building and testing 1.15 to 1.19. After 1.14: fill in Branding (name, logo, links, the `greenatetech.com` authorised domain), publish, and request brand verification so the logo shows.
+- **Published after 1.14 (14 December 2026).**
+  - **Domain:** `greenatetech.com` is verified in Google Search Console through Cloudflare. That added a TXT record to the domain's DNS: **never delete it**, or the verification is lost.
+  - **Branding:** app name Greenate Learning; home page `https://greenatetech.com/learning`; `/privacy` and `/terms` links; authorised domain `greenatetech.com`. The logo is the full Greenate Learning mark on white, 120×120.
+  - **Audience:** **In production**, user type External.
+  - **Data access:** needs no verification, because only basic scopes are asked for. The 100-user cap shown under Audience applies only to sensitive or restricted scopes, so it doesn't limit us.
+- **Verified on a phone.** A Google account that is not a test user reached Google's consent screen, so the app is open to everyone. After brand verification, that screen reads "Sign in to Greenate Learning", with the logo and the privacy policy and terms links.
 
 ### 1.14 Privacy Policy, Terms and a first Greenate Learning home — **DONE**
 
